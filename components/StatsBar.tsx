@@ -6,7 +6,9 @@ export function StatsBar() {
   return (
     <section className="border-y border-[color:var(--color-border)] bg-[color:var(--color-bg-elev)]/40">
       <div className="container-page py-12 md:py-16">
-        {/* Primary row */}
+        <p className="mb-5 text-sm text-[color:var(--color-fg-muted)]">
+          <strong className="text-[color:var(--color-fg)]">2,000+ videos made</strong> · Averaging 50–70 videos per month
+        </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-10 gap-x-6">
           {stats.primary.map((s, i) => (
             <FadeIn key={s.label} delay={i * 0.05}>

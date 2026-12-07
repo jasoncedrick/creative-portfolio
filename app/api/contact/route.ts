@@ -1,4 +1,6 @@
+import { briefEnabled } from "@/lib/contact-settings";
 import { NextResponse } from "next/server";
+import { briefBudgetError, isQualifiedBudget } from "@/lib/brief-options";
 import { site } from "@/lib/content";
 
 export const runtime = "nodejs";
@@ -9,6 +11,7 @@ type Payload = {
   message?: string;
   projectType?: string;
   engagement?: string;
+  goal?: string;
   budget?: string;
   hp_field?: string; // honeypot
 };
@@ -35,6 +38,7 @@ export async function POST(req: Request) {
   const projectType = clean(body.projectType);
   const engagement = clean(body.engagement);
   const budget = clean(body.budget);
+  const goal = clean(body.goal);
 
   if (!name || !email || !message) {
     return NextResponse.json(
@@ -47,6 +51,14 @@ export async function POST(req: Request) {
   }
   if (message.length > 5000) {
     return NextResponse.json({ error: "That message is a bit long — trim it down a little." }, { status: 422 });
+  }
+
+  if (!isQualifiedBudget(budget)) {
+    return NextResponse.json({ error: briefBudgetError }, { status: 422 });
+  }
+
+  if (!briefEnabled) {
+    return NextResponse.json({ error: "Project briefs are temporarily paused. Please get in touch directly." }, { status: 503 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -67,6 +79,7 @@ export async function POST(req: Request) {
     `Name: ${name}`,
     `Email: ${email}`,
     projectType ? `Project: ${projectType}` : null,
+    goal ? `Goal: ${goal}` : null,
     engagement ? `Engagement: ${engagement}` : null,
     budget ? `Budget: ${budget}` : null,
     "",

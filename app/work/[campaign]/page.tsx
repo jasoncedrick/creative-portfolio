@@ -1,3 +1,4 @@
+import { briefEnabled } from "@/lib/contact-settings";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -45,6 +46,6 @@ export default async function CampaignPage(props: Props) {
     </section>
     {s.slug === "arya" && <nav aria-label="Arya brand channels" className="container-page pb-6 flex flex-wrap gap-5 text-sm underline underline-offset-4"><a href="https://www.facebook.com/ads/library/?id=1679800900491609">Arya’s brand ad on Meta ↗</a><a href="https://www.instagram.com/arya.fyi/">Instagram ↗</a><a href="https://www.tiktok.com/@aryaconcierge">TikTok ↗</a></nav>}
     <PortfolioGallery serviceCategory={s.category} videoIds={edits.map(v => v.id)} />
-    <div className="container-page pb-12 flex flex-wrap gap-3"><Link className="btn-primary" href={`/services/${s.service}#service-contact`}>Send a project brief ↗</Link><Link className="btn-secondary" href="/#work">More case studies</Link></div>
+    <div className="container-page pb-12 flex flex-wrap gap-3"><Link className="btn-primary" href={briefEnabled ? `/services/${s.service}#service-contact` : "/#contact"}>{briefEnabled ? "Send a project brief ↗" : "Get in touch ↗"}</Link><Link className="btn-secondary" href="/#work">More case studies</Link></div>
   </main><Footer /></>;
 }

@@ -1,3 +1,4 @@
+import { briefEnabled } from "@/lib/contact-settings";
 import { site } from "@/lib/content";
 import { FadeIn } from "./FadeIn";
 import { ContactForm } from "./ContactForm";
@@ -26,7 +27,7 @@ export function Contact() {
     <section id="contact" className="section border-t border-[color:var(--color-border)] relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 70% 60% at 70% 50%, rgba(59, 111, 255, 0.08), transparent 70%)" }} aria-hidden />
       <div className="container-page relative">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div className={briefEnabled ? "grid lg:grid-cols-12 gap-10 lg:gap-16 items-start" : "max-w-2xl"}>
           {/* Left: pitch + direct-contact options */}
           <div className="lg:col-span-5">
             <FadeIn>
@@ -54,7 +55,7 @@ export function Contact() {
 
           {/* Right: the form */}
           <FadeIn delay={0.2} className="lg:col-span-7">
-            <ContactForm />
+            {briefEnabled && <ContactForm />}
           </FadeIn>
         </div>
       </div>

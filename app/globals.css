@@ -419,3 +419,34 @@ header .container-page, footer .container-page { width:var(--page-width); }
   .stat-roll {display:block}
   @keyframes service-type-in {from{transform:translateY(.65em);opacity:.28}to{transform:translateY(0);opacity:1}}
 }
+
+
+.hero-case {
+  border-inline-start: 1px solid var(--color-border-strong);
+  padding-inline-start: 1.5rem;
+}
+.hero-case .case-result {
+  margin-bottom: .55rem;
+}
+@media (max-width: 700px) {
+  .hook-heading .paid-social-title {
+    font-size: clamp(2.5rem, 9.4vw, 4rem);
+    text-wrap: balance;
+  }
+  .hero-case {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    align-items: center;
+    gap: .85rem;
+    border-inline-start: 0;
+    border-top: 1px solid var(--color-border-strong);
+    margin-top: .7rem;
+    padding: .8rem 0 0;
+  }
+  .hero-case .eyebrow { font-size: .68rem; }
+  .hero-case .case-result { margin-bottom: 0; }
+  .hero-case p.text-sm, .hero-case a { font-size: .85rem; }
+  #work .winner-layout {
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  }
+}

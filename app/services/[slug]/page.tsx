@@ -1,3 +1,4 @@
+import { briefEnabled } from "@/lib/contact-settings";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,7 +30,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="mt-5 flex flex-wrap items-end justify-between gap-5">
             <div><h1 className="service-title text-[color:var(--color-blue)]">{serviceLabel}</h1>
             <p className="mt-2 max-w-[54ch] text-[color:var(--color-fg-muted)]">{service.intro}</p></div>
-            <a href="#service-contact" className="btn-primary">Send a project brief ↗</a>
+            <a href={briefEnabled ? "#service-contact" : "/#contact"} className="btn-primary">{briefEnabled ? "Send a project brief ↗" : "Get in touch ↗"}</a>
           </div>
         </section>
         <PortfolioGallery key={service.slug} serviceCategory={service.title} videoIds={service.videoIds} />
@@ -40,10 +41,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </ul>
         </section>
 
-        <section id="service-contact" className="section container-page scroll-mt-24 grid lg:grid-cols-2 gap-10">
+        {briefEnabled && <section id="service-contact" className="section container-page scroll-mt-24 grid lg:grid-cols-2 gap-10">
           <div><p className="eyebrow">LET’S WORK TOGETHER</p><h2 className="mt-4 text-4xl md:text-5xl">Planning a project in {serviceLabel}?</h2><p className="mt-5 text-[color:var(--color-fg-muted)]">Send your brief, references and timeline. I’ll reply with a plan and a quote.</p></div>
           <ContactForm key={service.slug} initialProjectType={serviceLabel} />
-        </section>
+        </section>}
         <nav aria-label="Other services" className="container-page pb-12 flex flex-wrap gap-4">
           {servicePages.filter(item => item.slug !== slug).map(item => <Link key={item.slug} href={`/services/${item.slug}`} className="btn-secondary">Explore {item.slug === "ai-videos" ? "AI UGC" : item.title} ↗</Link>)}
         </nav>

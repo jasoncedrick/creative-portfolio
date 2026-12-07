@@ -1,7 +1,9 @@
 "use client";
 
+import { briefBudgetError, briefBudgets, briefGoals, isQualifiedBudget } from "@/lib/brief-options";
 import { site } from "@/lib/content";
-import { useRef, useState } from "react";
+import { packageFromHash, packages } from "@/lib/packages";
+import { useEffect, useRef, useState } from "react";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -31,14 +33,6 @@ const engagements = [
   "Full-time",
 ];
 
-const budgets = [
-  "Under $500",
-  "$500 – $1,500",
-  "$1,500 – $5,000",
-  "$5,000+",
-  "Not sure yet",
-];
-
 const fieldClass =
   "w-full rounded-[10px] border border-[color:var(--color-border-strong)] bg-[color:var(--color-bg)] px-3.5 py-3 text-sm text-[color:var(--color-fg)] placeholder:text-[color:var(--color-fg-dim)] outline-none transition-colors focus:border-[color:var(--color-red)]";
 
@@ -52,6 +46,24 @@ export function ContactForm({ initialProjectType = "" }: { initialProjectType?: 
   const [emailDraft, setEmailDraft] = useState("");
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    function selectPackage() {
+      const item = packageFromHash(window.location.hash);
+      if (!item || !document.getElementById(`brief-${item.slug}`)) return;
+      setProjectType(item.name);
+      setStatus(current => current === "success" ? "idle" : current);
+    }
+
+    selectPackage();
+    window.addEventListener("hashchange", selectPackage);
+    return () => window.removeEventListener("hashchange", selectPackage);
+  }, []);
+
+  function chooseProjectType(value: string) {
+    setProjectType(value);
+    if (packageFromHash(window.location.hash)) window.history.replaceState(null, "", "#contact");
+  }
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "submitting") return;
@@ -64,6 +76,12 @@ export function ContactForm({ initialProjectType = "" }: { initialProjectType?: 
     if (!data.name || !data.email || !data.message) {
       setStatus("error");
       setError("Add your name, email, and a short message so I can reply.");
+      return;
+    }
+
+    if (!isQualifiedBudget(String(data.budget ?? ""))) {
+      setStatus("error");
+      setError(briefBudgetError);
       return;
     }
 
@@ -84,9 +102,9 @@ export function ContactForm({ initialProjectType = "" }: { initialProjectType?: 
 
       setStatus("success");
       form.reset();
-      setProjectType(initialProjectType);
+      setProjectType(packageFromHash(window.location.hash)?.name ?? initialProjectType);
     } catch (err) {
-      const details = [data.projectType, data.engagement, data.budget].filter(Boolean).join(" · ");
+      const details = [data.projectType, data.goal, data.engagement, data.budget].filter(Boolean).join(" · ");
       const body = [data.message, details, data.name, data.email].filter(Boolean).join("\n\n");
       setEmailDraft(`mailto:${site.email}?subject=Project%20brief&body=${encodeURIComponent(body)}`);
       setStatus("error");
@@ -135,8 +153,11 @@ export function ContactForm({ initialProjectType = "" }: { initialProjectType?: 
 
         <div className="flex flex-col gap-2">
           <label htmlFor="cf-type" className={labelClass}>What you need</label>
-          <select id="cf-type" name="projectType" ref={serviceField} value={projectType} onChange={event => setProjectType(event.target.value)} className={`${fieldClass} appearance-none`}>
+          <select id="cf-type" name="projectType" ref={serviceField} value={projectType} onChange={event => chooseProjectType(event.target.value)} className={`${fieldClass} appearance-none`}>
             <option value="" disabled>Select one</option>
+            <optgroup label="Creative packages">
+              {packages.map(item => <option key={item.slug} value={item.name}>{item.name}</option>)}
+            </optgroup>
             {projectTypes.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
         </div>
@@ -156,25 +177,33 @@ export function ContactForm({ initialProjectType = "" }: { initialProjectType?: 
         <textarea id="cf-message" name="message" required rows={5} placeholder="What are you building, and what do you need from me?" className={`${fieldClass} resize-y min-h-[120px]`} />
       </div>
 
-      <details>
-        <summary className="cursor-pointer text-sm font-semibold">Add engagement or budget (optional)</summary>
-      <div className="grid sm:grid-cols-2 gap-5 mt-4">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label htmlFor="cf-engagement" className={labelClass}>Engagement</label>
-          <select id="cf-engagement" name="engagement" defaultValue="" className={`${fieldClass} appearance-none`}>
-            <option value="" disabled>Select one</option>
-            {engagements.map((e) => <option key={e} value={e}>{e}</option>)}
+          <label htmlFor="cf-goal" className={labelClass}>What are you working toward?</label>
+          <select id="cf-goal" name="goal" defaultValue="" className={fieldClass}>
+            <option value="">Select a goal (optional)</option>
+            {briefGoals.map(goal => <option key={goal} value={goal}>{goal}</option>)}
           </select>
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="cf-budget" className={labelClass}>Budget <span className="normal-case text-[color:var(--color-fg-dim)]">(optional)</span></label>
-          <select id="cf-budget" name="budget" defaultValue="" className={`${fieldClass} appearance-none`}>
+          <label htmlFor="cf-budget" className={labelClass}>Project budget (USD)</label>
+          <select id="cf-budget" name="budget" defaultValue="" required aria-describedby="cf-budget-help" className={fieldClass}>
             <option value="" disabled>Select a range</option>
-            {budgets.map((b) => <option key={b} value={b}>{b}</option>)}
+            {briefBudgets.map(budget => <option key={budget} value={budget}>{budget}</option>)}
           </select>
+          <p id="cf-budget-help" className="text-xs text-[color:var(--color-fg-muted)]">Minimum project budget is $1,500 USD.</p>
         </div>
       </div>
 
+      <details>
+        <summary className="cursor-pointer text-sm font-semibold">Add engagement type (optional)</summary>
+        <div className="mt-4 flex flex-col gap-2">
+          <label htmlFor="cf-engagement" className={labelClass}>Engagement</label>
+          <select id="cf-engagement" name="engagement" defaultValue="" className={fieldClass}>
+            <option value="">Select an engagement</option>
+            {engagements.map(engagement => <option key={engagement} value={engagement}>{engagement}</option>)}
+          </select>
+        </div>
       </details>
 
       {status === "error" && (
@@ -194,7 +223,7 @@ export function ContactForm({ initialProjectType = "" }: { initialProjectType?: 
       <summary className="cursor-pointer text-xl font-semibold">Other services</summary>
       <div className="mt-3 grid sm:grid-cols-2 gap-3">
         {otherServices.map(service => <button key={service.name} type="button" className="card p-4 text-left" onClick={() => {
-          setProjectType(service.name);
+          chooseProjectType(service.name);
           serviceField.current?.focus({ preventScroll: true });
           serviceField.current?.scrollIntoView({ block: "center" });
         }}>

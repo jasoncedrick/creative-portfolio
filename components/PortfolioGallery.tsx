@@ -1,5 +1,7 @@
 "use client";
 
+import { briefEnabled } from "@/lib/contact-settings";
+
 import { useEffect, useRef, useState } from "react";
 import { portfolioCategories, portfolioVideos, type PortfolioVideo, type PortfolioCategory } from "@/lib/portfolio";
 
@@ -47,7 +49,7 @@ export function Player({ video, onClose }: { video: PortfolioVideo; onClose: () 
           )}
         </div>
         <div className="p-4 text-sm text-[color:var(--color-fg-muted)] flex flex-wrap items-center justify-between gap-3">
-          <a className="font-semibold underline underline-offset-4" href={`/services/${portfolioCategories.find(c => c.name === video.category)?.slug}#service-contact`} onClick={onClose}>Send a project brief ↗</a>
+          <a className="font-semibold underline underline-offset-4" href={briefEnabled ? `/services/${portfolioCategories.find(c => c.name === video.category)?.slug}#service-contact` : "/#contact"} onClick={onClose}>{briefEnabled ? "Send a project brief ↗" : "Get in touch ↗"}</a>
           <p>{failed ? "The player could not load this video. Please try again." : cut.description}</p>
 
         </div>
