@@ -56,11 +56,12 @@ export function Player({ video, onClose }: { video: PortfolioVideo; onClose: () 
   );
 }
 
-export function PortfolioGallery({ serviceCategory, videoIds }: { serviceCategory?: PortfolioCategory; videoIds?: string[] }) {
+export function PortfolioGallery({ serviceCategory, videoIds, featured = false }: { serviceCategory?: PortfolioCategory; videoIds?: string[]; featured?: boolean }) {
   const [category, setCategory] = useState<string>(serviceCategory ?? "All work");
   const [active, setActive] = useState<PortfolioVideo | null>(null);
   const [collection, setCollection] = useState("");
   useEffect(() => {
+    if (featured) return;
     function syncCollection() {
       const slug = window.location.hash.replace(/^#videos-/, "");
       const niche = !serviceCategory && portfolioCategories.find((category) => (category.slug === slug || (slug === "ai-ugc" && category.slug === "ai-videos")));
@@ -82,7 +83,7 @@ export function PortfolioGallery({ serviceCategory, videoIds }: { serviceCategor
     syncCollection();
     window.addEventListener("hashchange", syncCollection);
     return () => window.removeEventListener("hashchange", syncCollection);
-  }, [serviceCategory]);
+  }, [serviceCategory, featured]);
   const filtered = portfolioVideos.filter(v => {
     if (videoIds && !videoIds.includes(v.id)) return false;
     if (!videoIds && serviceCategory && v.category !== serviceCategory) return false;
@@ -95,10 +96,10 @@ export function PortfolioGallery({ serviceCategory, videoIds }: { serviceCategor
     <section id="videos" className="section scroll-mt-24 border-y border-[color:var(--color-border)]">
       <div className="container-page">
         <div className="flex items-baseline justify-between gap-4 mb-5">
-          <h2 className="text-4xl md:text-6xl">{collection || (serviceCategory ? "The edits" : "Video library")}</h2>
+          <h2 className="text-4xl md:text-6xl">{collection || (featured ? "Selected videos" : serviceCategory ? "The edits" : "Video library")}</h2>
           <p aria-live="polite" className="text-sm text-[color:var(--color-fg-muted)]">{filtered.length} projects</p>
         </div>
-        {!serviceCategory && <div role="group" aria-label="Filter videos by specialty" className="flex flex-wrap gap-2 mt-8 mb-5">
+        {!featured && !serviceCategory && <div role="group" aria-label="Filter videos by specialty" className="flex flex-wrap gap-2 mt-8 mb-5">
           {categories.map((c) => {
             const count = c === "All work" ? portfolioVideos.length : portfolioVideos.filter((v) => v.category === c).length;
             return <button key={c} type="button" aria-pressed={c === category && !collection} onClick={() => { const slug = portfolioCategories.find((item) => item.name === c)?.slug; window.history.replaceState(null, "", slug ? `#videos-${slug}` : "#videos"); setCollection(""); setCategory(c);  }} className={`portfolio-filter ${c === category && !collection ? "is-active" : ""}`}>{c === "AI Videos" ? "AI UGC" : c}<span className="ml-2 opacity-65">{count}</span></button>;
@@ -116,16 +117,17 @@ export function PortfolioGallery({ serviceCategory, videoIds }: { serviceCategor
                 <span className="absolute top-3 right-3 rounded-full bg-black/75 px-2 py-1 text-xs text-white">{time(video.duration)}</span>
                 <span className="absolute bottom-3 left-3 flex items-center gap-2 text-sm font-semibold text-white"><span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-white text-black">▶</span> Watch creative</span>
               </button>
-              <p className="mt-4 text-meta md:text-meta uppercase tracking-wider text-[color:var(--color-fg-muted)]">{video.category} · {video.format}</p>
+              <p className="mt-4 text-meta md:text-meta uppercase tracking-wider text-[color:var(--color-fg-muted)]">{video.category} · {video.format}{video.category === "Motion Graphics" && " · Portfolio sample"}</p>
               <h3 className="mt-1.5 text-copy md:text-[20px] leading-tight">{video.brand}</h3>
               <p className="mt-1.5 text-sm md:text-sm text-[color:var(--color-fg-muted)]">{video.title}</p>
             </article>
           ))}
         </div>
-        <div className="mt-10 pt-6 border-t border-[color:var(--color-border)] flex flex-wrap items-center justify-between gap-4">
+        {featured && <a className="btn-primary mt-8" href="/videos">Browse all {portfolioVideos.length} projects ↗</a>}
+        {!featured && <div className="mt-10 pt-6 border-t border-[color:var(--color-border)] flex flex-wrap items-center justify-between gap-4">
           <p className="text-sm text-[color:var(--color-fg-muted)]">Want the context and results behind the work?</p>
           <a href="/#work" className="text-sm font-medium hover:text-[color:var(--color-red)]">Explore case studies <span aria-hidden="true">↗</span></a>
-        </div>
+        </div>}
       </div>
       {active && <Player key={active.id} video={active} onClose={() => setActive(null)} />}
     </section>

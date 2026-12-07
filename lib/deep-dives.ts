@@ -30,12 +30,12 @@ export const deepDives: Record<string, DeepDive> = {
     slug: "alessio-commerce",
     gallery: ["https://jasonceddy.b-cdn.net/portfolio-11ce917279195d90.png", "https://jasonceddy.b-cdn.net/portfolio-45e0e33ba24808d8.png", "https://jasonceddy.b-cdn.net/portfolio-47e325678a683ace.png", "https://jasonceddy.b-cdn.net/portfolio-5390c73b52d8f847.png"],
     client: "Alessio Commerce Ltd",
-    tag: "DTC supplement brand · 5 international markets · 16 months",
+    tag: "Multi-product eCommerce · 5 international markets · 16 months",
     intro:
-      "Alessio Commerce sells supplement and wellness products direct to consumers across international markets. The brief was simple to say and difficult to deliver: scale short-form ad creative output across five markets, in five different cultural contexts, without dropping performance.",
+      "Alessio Commerce runs eCommerce campaigns across categories including wellness, beauty, and pet products across international markets. The brief was simple to say and difficult to deliver: scale short-form ad creative output across five markets, in five different cultural contexts, without dropping performance.",
     sections: [
       { heading: "The problem", body: [
-        "Performance marketing in DTC supplements lives or dies on creative volume. The Meta and TikTok algorithms reward fast iteration, and creative fatigue is real — every winning ad has a half-life of weeks, not months. A single market needs a steady pipeline of fresh angles. Five markets needs five pipelines, each tuned to local cultural references, currencies, and language nuance.",
+        "Performance marketing across product categories lives or dies on creative volume. The Meta and TikTok algorithms reward fast iteration, and creative fatigue is real — every winning ad has a half-life of weeks, not months. A single market needs a steady pipeline of fresh angles. Five markets needs five pipelines, each tuned to local cultural references, currencies, and language nuance.",
         "Most brands solve this by hiring a local editor per market. Expensive, slow to coordinate, and inconsistent in quality. Alessio needed one operator running all five.",
       ]},
       { heading: "The approach", body: [

@@ -8,7 +8,6 @@ import { About } from "@/components/About";
 
 import { CaseStudies } from "@/components/CaseStudies";
 import { Testimonials } from "@/components/Testimonials";
-import { Process } from "@/components/Process";
 
 
 import { Contact } from "@/components/Contact";
@@ -21,12 +20,14 @@ export default function HomePage() {
       <main>
         <Hero />
         <CaseStudies />
-        <PortfolioGallery />
+        <PortfolioGallery featured videoIds={[
+          "benjamin-maths-tier-list", "arya-34fd1fb8", "sawinery-b2d4ee14", "kudos-street",
+          "kova-fashion", "arya-0f65dcdb", "motion-1Dbi6vEhdg0ixiC6LCBmrgUAtNMQjvzKD", "motion-1NtKgxQNJKwWpzU0TzNGTMvLqtntJsAYA",
+        ]} />
         <StatsBar />
 
         <Testimonials />
         <About />
-        <Process />
         <Contact />
       </main>
       <Footer />

@@ -1,4 +1,13 @@
 // All site copy and structured data lives here.
+import { alessioWinners } from "./deep-dives";
+
+export const portfolioTotals = {
+  winners: "400",
+  adsInTwelveMonths: "1,000+",
+  markets: "6",
+};
+
+const skinVera = alessioWinners.find(winner => winner.id === "W569")!;
 
 export const site = {
   name: "Jason Cedrick",
@@ -39,16 +48,16 @@ export const hero = {
 
 export const stats = {
   primary: [
-    { value: "€190K", label: "profit after ad spend" },
-    { value: "€325K", label: "revenue driven" },
-    { value: "400", label: "winning ads" },
-    { value: "7,285", label: "purchases driven" },
-    { value: "6", label: "markets" },
+    { value: "€190K", label: "profit after ad spend · Alessio Commerce" },
+    { value: "€325K", label: "revenue · Alessio Commerce" },
+    { value: portfolioTotals.winners, label: "winning ads across clients" },
+    { value: "7,285", label: "purchases · Alessio Commerce" },
+    { value: portfolioTotals.markets, label: "markets across clients" },
   ],
   secondary: [
-    { value: "1,000+", label: "ads produced in 12 months" },
-    { value: "2,715", label: "conversions driven" },
-    { value: "32.8%", label: "peak ROI single ad" },
+    { value: portfolioTotals.adsInTwelveMonths, label: "ads produced in 12 months across clients" },
+    { value: "2,715", label: "conversions · Grit Media sample" },
+    { value: `${(skinVera.revenue / skinVera.spend).toFixed(2)}×`, label: "SkinVera ROAS · Alessio Commerce" },
     { value: "5", label: "languages localized" },
   ],
 };
@@ -58,7 +67,7 @@ export const about = {
   photo: "https://jasonceddy.b-cdn.net/portfolio-d498eca27da2c8b0.jpg",
   paragraphs: [
     "I'm Jason Cedrick, 21, based in the Philippines. I produce short-form video content for two kinds of clients: eCommerce brands that need ad creative that actually converts, and founders building authority through personal branding content.",
-    "My ads have driven over €325K in revenue, €190K in profit after ad spend, and 7,285 purchases across 5 international markets for a DTC supplement brand. I've produced 300+ ad creatives in a single year for a US-based ad agency in the insurance vertical. I also handle social media management, localization, and full creative production end to end.",
+    "For Alessio Commerce, a multi-product eCommerce business, my work drove €325K in revenue, €190K in profit after ad spend, and 7,285 purchases across five markets. For Grit Media’s US insurance account, I produced 300+ ads in 12 months.",
     "I run lean. Full production from concept to delivery, no waiting on you for raw footage, scripts, or research. AI tools, stock platforms, and creative direction handle the sourcing. You hand me a brief, you get a finished ad ready to launch.",
     "Right now I'm a one-person creative team building toward an agency. The systems and bar I work at are already there.",
   ],
@@ -390,7 +399,8 @@ export const languages = {
 };
 
 export type Testimonial = {
-  quote: string;
+  quote?: string;
+  result?: string;
   name: string;
   role: string;
   avatar?: string;
@@ -401,7 +411,7 @@ export const testimonials: Testimonial[] = [
   {
     quote: "Very good job — the quality is good. Now that we're three, we really need you.",
     name: "Alessio Commerce",
-    role: "DTC supplement brand (EU)",
+    role: "Multi-product eCommerce business (EU)",
     proof: [
       "https://jasonceddy.b-cdn.net/portfolio-11ce917279195d90.png",
       "https://jasonceddy.b-cdn.net/portfolio-45e0e33ba24808d8.png",
@@ -410,7 +420,7 @@ export const testimonials: Testimonial[] = [
     ],
   },
   {
-    quote: "Good edits, Jason — these look solid. Good jump-cut edits too.",
+    result: "70 verified winning ads and 2,715 conversions across the sampled Grit Media campaigns.",
     name: "Grit Media",
     role: "Performance ad agency (US)",
     proof: [

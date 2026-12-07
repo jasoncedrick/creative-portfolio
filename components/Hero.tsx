@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { portfolioTotals } from "@/lib/content";
 import { portfolioVideos } from "@/lib/portfolio";
 
 import Link from "next/link";
@@ -60,9 +61,9 @@ export function Hero() {
           </div>
         </div>
         <dl className="hook-results" aria-label="Portfolio results">
-          <div><dt>Winning ads</dt><dd><span className="stat-measure">400</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value="400" durationMs={950} once /></span></dd></div>
-          <div><dt>Ads produced in 12 months</dt><dd><span className="stat-measure">1,000+</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value="1,000+" durationMs={950} once /></span></dd></div>
-          <div><dt>Markets</dt><dd><span className="stat-measure">6</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value="6" durationMs={950} once /></span></dd></div>
+          <div><dt>Winning ads across clients</dt><dd><span className="stat-measure">{portfolioTotals.winners}</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value={portfolioTotals.winners} durationMs={950} once /></span></dd></div>
+          <div><dt>Ads in 12 months across clients</dt><dd><span className="stat-measure">{portfolioTotals.adsInTwelveMonths}</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value={portfolioTotals.adsInTwelveMonths} durationMs={950} once /></span></dd></div>
+          <div><dt>Markets across client work</dt><dd><span className="stat-measure">{portfolioTotals.markets}</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value={portfolioTotals.markets} durationMs={950} once /></span></dd></div>
         </dl>
       </div>
       <div className="opening-stage">
@@ -71,7 +72,7 @@ export function Hero() {
           <div ref={previews} className="selection-grid"><ServiceCards /></div>
         </div>
         <div className="opening-foot">
-          <a href="#videos">Browse all {portfolioVideos.length} projects ↓</a>
+          <a href="/videos">Browse all {portfolioVideos.length} projects ↓</a>
           <div className="opening-actions">
             <button className="motion-reduce:hidden" type="button" onClick={() => setCharactersPaused(paused => !paused)}>
               {charactersPaused ? "Play characters" : "Pause characters"}

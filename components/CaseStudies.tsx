@@ -193,7 +193,7 @@ export function CaseStudies() {
 
         <section id="winning-edits" className="mt-10 mb-10 scroll-mt-24">
           <p className="eyebrow">Alessio Commerce</p>
-          <h3 className="mt-2 text-4xl">Five of my 101 winning ads</h3>
+          <h3 className="mt-2 text-4xl">Five of Alessio’s 101 winning ads</h3>
           <p className="mt-2 mb-5 text-sm text-[color:var(--color-fg-muted)]">Results per creative from the campaign tracker. Each row covers its own run.</p>
           <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {alessioWinners.map(w => <article key={w.id} className="border-t border-[color:var(--color-border-strong)] py-4">

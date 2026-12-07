@@ -72,7 +72,7 @@ export function Testimonials() {
 
           <FadeIn delay={0.05}>
             <h2 className="text-[36px] md:text-[52px] leading-[1.05] tracking-tight">
-              What clients say
+              Client feedback &amp; results
             </h2>
           </FadeIn>
         </div>
@@ -82,8 +82,8 @@ export function Testimonials() {
             <h3 id="upwork-heading" className="text-2xl">My Upwork record</h3>
             <a href="https://www.upwork.com/freelancers/~0185bbf5b9ce9463d8" className="underline underline-offset-4 text-sm">View my Upwork profile ↗</a>
           </div>
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-5 my-4">
-            {[["100%", "Job Success Score"], ["43", "Total jobs"], ["$10K+", "Total earnings"], ["4.8/5", "Rating from 13 reviews"]].map(([value, label]) =>
+          <dl className="grid grid-cols-2 md:grid-cols-3 gap-5 my-4">
+            {[["100%", "Job Success Score"], ["43", "Total jobs"], ["4.8/5", "Rating from 13 reviews"]].map(([value, label]) =>
               <div key={label} className="flex flex-col-reverse"><dt className="text-sm">{label}</dt><dd className="text-4xl font-bold text-[color:var(--color-blue)]">{value}</dd></div>)}
           </dl>
           <p className="text-xs text-[color:var(--color-fg-muted)]">As of 3 December 2026</p>
@@ -101,12 +101,12 @@ export function Testimonials() {
             return (
               <FadeIn key={i} delay={i * 0.06}>
                 <figure className="card p-7 h-full flex flex-col">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" className="text-[color:var(--color-red)] mb-5">
+                  {t.quote && <svg width="28" height="28" viewBox="0 0 24 24" fill="none" className="text-[color:var(--color-red)] mb-5">
                     <path d="M10 11H6a1 1 0 01-1-1V7a1 1 0 011-1h3a1 1 0 011 1v6c0 2.5-1.5 4-4 4M20 11h-4a1 1 0 01-1-1V7a1 1 0 011-1h3a1 1 0 011 1v6c0 2.5-1.5 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <blockquote className="text-copy leading-relaxed text-[color:var(--color-fg-muted)] flex-1">
+                  </svg>}
+                  {t.quote ? <blockquote className="text-copy leading-relaxed text-[color:var(--color-fg-muted)] flex-1">
                     {t.quote}
-                  </blockquote>
+                  </blockquote> : <p className="text-copy leading-relaxed flex-1">{t.result}</p>}
 
                   {proof.length > 0 && (
                     <button
