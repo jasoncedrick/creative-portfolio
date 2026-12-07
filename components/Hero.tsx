@@ -60,6 +60,18 @@ export function Hero() {
             <a className="btn-primary" href="#contact">Send a project brief ↗</a>
           </div>
         </div>
+        <figure className="mt-5 grid max-w-[68ch] gap-2 border-l-2 border-[color:var(--color-blue)] pl-4">
+          <p className="flex flex-wrap items-center gap-x-3 text-sm font-semibold">
+            <span aria-hidden="true" className="tracking-widest text-[#ffd477]">★★★★★</span>
+            <span>5.0 out of 5 · Upwork client review</span>
+          </p>
+          <blockquote className="text-sm leading-relaxed">
+            “Jason is an excellent video ads editor! Would work with him again when the opportunity presents itself.”
+          </blockquote>
+          <figcaption className="text-sm text-[color:var(--color-fg-muted)]">
+            Tami W. · Viral Video Ads Editor · <a className="underline underline-offset-4" href="https://www.upwork.com/freelancers/~0185bbf5b9ce9463d8">View on Upwork ↗</a>
+          </figcaption>
+        </figure>
         <dl className="hook-results" aria-label="Portfolio results">
           <div><dt>Winning ads across clients</dt><dd><span className="stat-measure">{portfolioTotals.winners}</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value={portfolioTotals.winners} durationMs={950} once /></span></dd></div>
           <div><dt>Ads in 12 months across clients</dt><dd><span className="stat-measure">{portfolioTotals.adsInTwelveMonths}</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value={portfolioTotals.adsInTwelveMonths} durationMs={950} once /></span></dd></div>
