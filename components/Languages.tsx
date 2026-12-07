@@ -19,14 +19,14 @@ export function Languages() {
         <div className="mt-12 grid lg:grid-cols-2 gap-10 lg:gap-16">
           <FadeIn delay={0.1}>
             <div>
-              <p className="text-[11px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider mb-5">
+              <p className="text-meta font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider mb-5">
                 Localization-ready
               </p>
               <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {languages.ready.map((l) => (
                   <li key={l.code} className="card px-3.5 py-3 flex items-baseline gap-2.5">
-                    <span className="text-[15px] font-mono font-medium text-[color:var(--color-red)]">{l.code}</span>
-                    <span className="text-[12px] text-[color:var(--color-fg-muted)] leading-tight">{l.name}</span>
+                    <span className="text-copy font-mono font-medium text-[color:var(--color-red)]">{l.code}</span>
+                    <span className="text-meta text-[color:var(--color-fg-muted)] leading-tight">{l.name}</span>
                   </li>
                 ))}
               </ul>
@@ -35,17 +35,17 @@ export function Languages() {
 
           <FadeIn delay={0.15}>
             <div>
-              <p className="text-[11px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider mb-5">
+              <p className="text-meta font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider mb-5">
                 Markets shipped
               </p>
               <ul className="flex flex-wrap gap-2">
                 {languages.markets.map((m) => (
-                  <li key={m} className="px-3.5 py-2 text-[13px] rounded-full border border-[color:var(--color-border-strong)] bg-[color:var(--color-bg-elev)] hover:border-[color:var(--color-blue)]/40 transition-colors">
+                  <li key={m} className="px-3.5 py-2 text-sm rounded-full border border-[color:var(--color-border-strong)] bg-[color:var(--color-bg-elev)] hover:border-[color:var(--color-blue)]/40 transition-colors">
                     {m}
                   </li>
                 ))}
               </ul>
-              <p className="mt-8 text-[15px] leading-relaxed text-[color:var(--color-fg-muted)] max-w-[48ch]">
+              <p className="mt-8 text-copy leading-relaxed text-[color:var(--color-fg-muted)] max-w-[48ch]">
                 Localization isn&apos;t just translation. It&apos;s adapting product names, currencies, measurements, regional references, and cultural cues so the copy feels native, not translated.
               </p>
             </div>

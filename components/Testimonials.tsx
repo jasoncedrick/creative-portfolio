@@ -68,16 +68,27 @@ export function Testimonials() {
   return (
     <section className="section border-t border-[color:var(--color-border)]">
       <div className="container-page">
-        <div className="flex flex-col gap-4">
-          <FadeIn><p className="eyebrow">WHAT CLIENTS SAY</p></FadeIn>
+        <div className="text-center">
+
           <FadeIn delay={0.05}>
-            <h2 className="text-[36px] md:text-[52px] leading-[1.05] tracking-tight max-w-[20ch]">
-              Receipts are nice. So is a client who&apos;d hire me again.
+            <h2 className="text-[36px] md:text-[52px] leading-[1.05] tracking-tight">
+              What clients say
             </h2>
           </FadeIn>
         </div>
 
-        <div className="mt-14 grid md:grid-cols-3 gap-5">
+        <section id="upwork" aria-labelledby="upwork-heading" className="mt-7 border-y border-[color:var(--color-border-strong)] py-5 scroll-mt-24">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 id="upwork-heading" className="text-2xl">My Upwork record</h3>
+            <a href="https://www.upwork.com/freelancers/~0185bbf5b9ce9463d8" className="underline underline-offset-4 text-sm">View my Upwork profile ↗</a>
+          </div>
+          <dl className="grid grid-cols-2 md:grid-cols-4 gap-5 my-4">
+            {[["100%", "Job Success Score"], ["43", "Total jobs"], ["$10K+", "Total earnings"], ["4.8/5", "Rating from 13 reviews"]].map(([value, label]) =>
+              <div key={label} className="flex flex-col-reverse"><dt className="text-sm">{label}</dt><dd className="text-4xl font-bold text-[color:var(--color-blue)]">{value}</dd></div>)}
+          </dl>
+          <p className="text-xs text-[color:var(--color-fg-muted)]">As of 3 December 2026</p>
+        </section>
+        <div className="mt-7 grid md:grid-cols-3 gap-5">
           {testimonials.map((t, i) => {
             const proof = (t.proof ?? []).filter(Boolean);
             const initials = t.name
@@ -93,7 +104,7 @@ export function Testimonials() {
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" className="text-[color:var(--color-red)] mb-5">
                     <path d="M10 11H6a1 1 0 01-1-1V7a1 1 0 011-1h3a1 1 0 011 1v6c0 2.5-1.5 4-4 4M20 11h-4a1 1 0 01-1-1V7a1 1 0 011-1h3a1 1 0 011 1v6c0 2.5-1.5 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  <blockquote className="text-[16px] leading-relaxed text-[color:var(--color-fg-muted)] flex-1">
+                  <blockquote className="text-copy leading-relaxed text-[color:var(--color-fg-muted)] flex-1">
                     {t.quote}
                   </blockquote>
 
@@ -101,7 +112,7 @@ export function Testimonials() {
                     <button
                       type="button"
                       onClick={() => setActive({ images: proof })}
-                      className="mt-5 inline-flex items-center gap-2 self-start rounded-full border border-[color:var(--color-border-strong)] px-4 py-2 text-[12px] font-mono uppercase tracking-wider text-[color:var(--color-fg)] hover:text-[color:var(--color-red)] hover:border-[color:var(--color-red)] transition-colors"
+                      className="mt-5 inline-flex items-center gap-2 self-start rounded-full border border-[color:var(--color-border-strong)] px-4 py-2 text-meta font-mono uppercase tracking-wider text-[color:var(--color-fg)] hover:text-[color:var(--color-red)] hover:border-[color:var(--color-red)] transition-colors"
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                         <rect x="3" y="3" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.6" />
@@ -121,13 +132,13 @@ export function Testimonials() {
                         className="w-9 h-9 rounded-full object-cover border border-[color:var(--color-border-strong)]"
                       />
                     ) : (
-                      <span className="w-9 h-9 rounded-full bg-[color:var(--color-bg-elev-2)] border border-[color:var(--color-border-strong)] flex items-center justify-center text-[11px] font-mono text-[color:var(--color-fg-faint)]">
+                      <span className="w-9 h-9 rounded-full bg-[color:var(--color-bg-elev-2)] border border-[color:var(--color-border-strong)] flex items-center justify-center text-meta font-mono text-[color:var(--color-fg-faint)]">
                         {initials}
                       </span>
                     )}
                     <div>
-                      <p className="text-[13px] font-medium">{t.name}</p>
-                      <p className="text-[11px] font-mono text-[color:var(--color-fg-faint)]">{t.role}</p>
+                      <p className="text-sm font-medium">{t.name}</p>
+                      <p className="text-meta font-mono text-[color:var(--color-fg-faint)]">{t.role}</p>
                     </div>
                   </figcaption>
                 </figure>

@@ -14,7 +14,7 @@ export function About() {
             <FadeIn>
               <div className="ph ph-1-1 max-w-[320px] mb-8 rounded-2xl">
                 {about.photo ? (
-                  <Image src={about.photo} alt="Jason Cedrick" fill className="object-cover rounded-2xl" />
+                  <Image src={about.photo} alt="Jason Cedrick" fill unoptimized className="object-cover rounded-2xl" />
                 ) : (
                   <div className="flex flex-col items-center gap-2">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" className="text-[color:var(--color-fg-dim)]">
@@ -34,7 +34,7 @@ export function About() {
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6">
-            <div className="space-y-5 text-[16px] md:text-[17px] leading-relaxed text-[color:var(--color-fg-muted)]">
+            <div className="space-y-5 text-copy md:text-copy leading-relaxed text-[color:var(--color-fg-muted)]">
               {about.paragraphs.map((p, i) => (
                 <FadeIn key={i} delay={0.1 + i * 0.05}><p>{p}</p></FadeIn>
               ))}

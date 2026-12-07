@@ -5,12 +5,8 @@ import Link from "next/link";
 import { site } from "@/lib/content";
 
 const links = [
-  { href: "/#videos", label: "Videos" },
-  { href: "/#work", label: "Work" },
   { href: "/#services", label: "Services" },
-  { href: "/#process", label: "Process" },
-  { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#work", label: "Case studies" },
 ];
 
 export function Nav() {
@@ -39,7 +35,7 @@ export function Nav() {
           aria-label="Home"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[color:var(--color-red)] pulse-dot" />
-          <span className="text-[15px] font-medium tracking-tight">
+          <span className="text-xl font-bold tracking-tight">
             {site.name}
           </span>
         </Link>
@@ -49,13 +45,13 @@ export function Nav() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-[13px] text-[color:var(--color-fg-muted)] hover:text-[color:var(--color-fg)] transition-colors"
+              className="text-sm font-semibold text-[color:var(--color-fg-muted)] hover:text-[color:var(--color-fg)] transition-colors"
             >
               {l.label}
             </Link>
           ))}
-          <a href={`mailto:${site.email}`} className="btn-primary">
-            Email Me
+          <a href={`mailto:${site.email}`} className="text-sm font-semibold text-[color:var(--color-red)] underline underline-offset-4">
+            Get in touch ↗
           </a>
         </nav>
 
@@ -63,7 +59,8 @@ export function Nav() {
           type="button"
           className="md:hidden w-10 h-10 -mr-2 inline-flex items-center justify-center rounded-md hover:bg-[color:var(--color-bg-elev)]"
           onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle menu"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-controls="mobile-navigation"
           aria-expanded={mobileOpen}
         >
           <span className="sr-only">Menu</span>
@@ -84,6 +81,7 @@ export function Nav() {
 
       {/* Mobile menu */}
       <div
+        id="mobile-navigation" inert={!mobileOpen}
         className={`md:hidden overflow-hidden transition-[max-height] duration-300 border-t border-[color:var(--color-border)] ${
           mobileOpen ? "max-h-96" : "max-h-0"
         }`}
@@ -94,7 +92,7 @@ export function Nav() {
               key={l.href}
               href={l.href}
               onClick={() => setMobileOpen(false)}
-              className="py-2.5 text-[15px] text-[color:var(--color-fg-muted)] hover:text-[color:var(--color-fg)]"
+              className="py-2.5 text-copy text-[color:var(--color-fg-muted)] hover:text-[color:var(--color-fg)]"
             >
               {l.label}
             </Link>
@@ -104,7 +102,7 @@ export function Nav() {
             className="btn-primary mt-3 self-start"
             onClick={() => setMobileOpen(false)}
           >
-            Email Me
+            Get in touch ↗
           </a>
         </div>
       </div>

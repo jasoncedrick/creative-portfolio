@@ -6,6 +6,7 @@ import { useInView, useReducedMotion } from "motion/react";
 type AnimatedCounterProps = {
   value: string; // "€105K", "5,194", "32.8%", "2.13x"
   durationMs?: number;
+  once?: boolean;
 };
 
 function parse(value: string) {
@@ -27,9 +28,9 @@ function format(n: number, decimals: number, includeCommas: boolean) {
   return decPart ? `${withCommas}.${decPart}` : withCommas;
 }
 
-export function AnimatedCounter({ value, durationMs = 1200 }: AnimatedCounterProps) {
+export function AnimatedCounter({ value, durationMs = 1200, once = false }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: false, margin: "-50px" });
+  const inView = useInView(ref, { once, margin: once ? "0px" : "-50px" });
   const reduced = useReducedMotion();
 
   const { prefix, number, suffix, decimals } = parse(value);
@@ -47,7 +48,7 @@ export function AnimatedCounter({ value, durationMs = 1200 }: AnimatedCounterPro
       return;
     }
     if (reduced) {
-      const target = inView ? number : 0;
+      const target = number;
       currentRef.current = target;
       setDisplay(`${prefix}${format(target, decimals, includeCommas)}${suffix}`);
       return;

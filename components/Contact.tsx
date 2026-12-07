@@ -9,8 +9,8 @@ function ContactCard({ href, label, value, external }: CardProps) {
   return (
     <a href={href} {...extra} className="card p-5 flex items-center justify-between group hover:border-[color:var(--color-red)]/30">
       <div className="min-w-0">
-        <p className="text-[11px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{label}</p>
-        <p className="mt-1 text-[14px] font-mono break-all">{value}</p>
+        <p className="text-meta font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{label}</p>
+        <p className="mt-1 text-sm font-mono break-all">{value}</p>
       </div>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="shrink-0 ml-3 text-[color:var(--color-fg-faint)] group-hover:text-[color:var(--color-red)] group-hover:translate-x-0.5 -translate-y-0.5 transition-all">
         <path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -34,13 +34,12 @@ export function Contact() {
             </FadeIn>
             <FadeIn delay={0.05}>
               <h2 className="mt-5 text-[34px] md:text-[46px] lg:text-[52px] leading-[1.04] tracking-tight font-semibold">
-                Got a brief, a brand, or a budget that needs creative?
+                Tell me what you’re making.
               </h2>
             </FadeIn>
             <FadeIn delay={0.1}>
-              <p className="mt-6 text-[16px] md:text-[17px] text-[color:var(--color-fg-muted)] max-w-[46ch]">
-                Send the brief and I&apos;ll come back with a plan and a quote. Reply within 24 hours,
-                every business day. Prefer to skip the form? Reach me directly below.
+              <p className="mt-6 text-copy md:text-copy text-[color:var(--color-fg-muted)] max-w-[46ch]">
+                Share the product, audience, and deadline. I’ll reply with a plan and a quote within one business day.
               </p>
             </FadeIn>
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/content";
 import "./globals.css";
@@ -9,24 +9,17 @@ import "./globals.css";
 // falls back to the value below — change this one line if your domain differs.
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jasoncedrickportfolio.com";
 
-const display = Manrope({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["400", "500", "600", "700", "800"],
+const display = localFont({
+  src: "./fonts/BarlowCondensed-Bold.ttf",
+  weight: "700",
+  variable: "--type-display",
   display: "swap",
 });
 
-const body = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500", "700"],
+const body = localFont({
+  src: "./fonts/DMSans.woff2",
+  weight: "100 1000",
+  variable: "--type-body",
   display: "swap",
 });
 
@@ -60,17 +53,17 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    title: `${site.name} — Short-Form Video Ads for DTC Brands`,
+    title: `${site.name} — ${site.role}`,
     description:
-      "Short-form video ads for DTC brands. €325K revenue and €190K profit after ad spend from 101 winning ads. 300+ ads across 5 markets.",
+      site.metaDescription,
     siteName: site.name,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}` }],
+    images: [{ url: "https://jasonceddy.b-cdn.net/portfolio-07cde41009b0687f.png", width: 1200, height: 630, alt: `${site.name}` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Short-Form Video Ads for DTC Brands`,
+    title: `${site.name} — ${site.role}`,
     description: site.metaDescription,
-    images: ["/og.png"],
+    images: ["https://jasonceddy.b-cdn.net/portfolio-07cde41009b0687f.png"],
   },
   robots: { index: true, follow: true },
 };
@@ -122,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${body.variable} ${display.variable}`}>
       <body>
         <script
           type="application/ld+json"

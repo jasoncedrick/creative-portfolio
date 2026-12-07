@@ -1,8 +1,11 @@
 "use client";
 
+import { campaignStudies } from "@/lib/campaign-studies";
+
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import Link from "next/link";
 import { portfolioVideos } from "@/lib/portfolio";
+import { alessioWinners, deepDives } from "@/lib/deep-dives";
 import { caseStudies } from "@/lib/content";
 import { FadeIn } from "./FadeIn";
 
@@ -99,90 +102,54 @@ function ProofLightbox({
             <button key={i} type="button" onClick={() => setIndex(i)} aria-label={`Go to image ${i + 1}`} className={`h-1.5 rounded-full transition-all ${i === index ? "w-6 bg-[color:var(--color-red)]" : "w-1.5 bg-white/30 hover:bg-white/60"}`} />
           ))}
         </div>
-        <p className="mt-2 text-center text-[11px] font-mono text-white/60">{index + 1} / {images.length}</p>
+        <p className="mt-2 text-center text-meta font-mono text-white/60">{index + 1} / {images.length}</p>
       </div>
     </div>
   );
 }
 
+const featuredStories: Record<string, { skill: string; value?: string; context?: string; editId?: string }> = {
+  "alessio-commerce": { skill: "Hook testing and localization across five markets", value: "101", context: "Winning ads over 16 months. The EnduroFlex ad in Germany alone drove 814 purchases in 60 days." },
+  "grit-media": { skill: "AI-assisted production and weekly hook variations", value: "70", context: "Verified winners in the campaign sample, accounting for 2,715 conversions across the sampled ads." },
+  "temporary-inked": { skill: "Product reveals and short-form social editing", value: "$20–30", context: "Cost per acquisition on multiple tattoo ads. The case study includes the store’s 30-day dashboard." },
+  arya: { skill: "Relationship stories and alternate creator hooks", editId: "arya-34fd1fb8" },
+  kudos: { skill: "Creator skits and shopping rewards walkthroughs", editId: "kudos-street" },
+  sawinery: { skill: "AI-animated holiday gift stories", editId: "sawinery-b2d4ee14" },
+};
+
 export function CaseStudies() {
-  const featured = caseStudies.filter((c) => c.featured);
-  const others = caseStudies.filter((c) => !c.featured);
+  const featured = Object.keys(featuredStories).map(slug => caseStudies.find(c => c.slug === slug)!);
+  const others = caseStudies.filter(c => !featuredStories[c.slug]);
   const [active, setActive] = useState<ProofState | null>(null);
 
-  return (
-    <section id="work" className="section border-t border-[color:var(--color-border)]">
-      <div className="container-page">
-        <div className="flex flex-col gap-4">
-          <FadeIn><p className="eyebrow">SELECTED WORK</p></FadeIn>
-          <FadeIn delay={0.05}>
-            <h2 className="text-[36px] md:text-[54px] leading-[1.03] tracking-tight max-w-[22ch]">
-              Projects across DTC, performance ads, branding, healthcare, and creator growth.
-            </h2>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <p className="text-[15px] md:text-[16px] text-[color:var(--color-fg-faint)] font-mono">
-              Numbers verifiable on request.
-            </p>
-          </FadeIn>
-        </div>
 
-        {/* Featured — 3 hero cases, deep dive (no cover image) */}
-        <div className="mt-16 grid lg:grid-cols-3 gap-5">
-          {featured.map((c, i) => (
-            <FadeIn key={c.slug} delay={i * 0.08}>
-              <Link href={`/work/${c.slug}`} className="card card-link group block h-full p-6 md:p-7">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-[10px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{c.tag}</p>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--color-red-dim)] border border-[color:var(--color-red)]/25 text-[color:var(--color-red)] px-3.5 py-1.5 text-[12px] font-mono font-medium uppercase tracking-wider shrink-0 group-hover:bg-[color:var(--color-red)] group-hover:text-white group-hover:border-[color:var(--color-red)] transition-colors">
-                    Deep dive
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  </span>
-                </div>
-                <h3 className="mt-4 text-[24px] md:text-[26px] font-semibold tracking-tight">{c.client}</h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-[color:var(--color-fg-muted)]">{c.brief}</p>
-                <div className="mt-6 pt-5 border-t border-[color:var(--color-border)] grid grid-cols-3 gap-3">
-                  {c.results.slice(0, 3).map((r) => (
-                    <div key={r.label}>
-                      <div className="text-[19px] md:text-[21px] font-mono font-medium tracking-tight">{r.value}</div>
-                      <div className="mt-1 text-[9px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{r.label}</div>
-                    </div>
-                  ))}
-                </div>
-              </Link>
-            </FadeIn>
-          ))}
-        </div>
-
-        {/* Others — metric-forward cards + View proof lightbox */}
-        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {others.map((c, i) => {
+  const renderCase = (c: (typeof caseStudies)[number], i: number) => {
             const proof = (c.proof ?? []).filter(Boolean);
             return (
               <FadeIn key={c.slug} delay={i * 0.05}>
                 <article id={c.slug} className="card h-full scroll-mt-24 flex flex-col p-6">
-                  <p className="text-[10px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{c.tag}</p>
-                  <h3 className="mt-3 text-[19px] font-semibold tracking-tight">{c.client}</h3>
-                  <p className="mt-3 text-[14px] leading-relaxed text-[color:var(--color-fg-muted)] flex-1">{c.brief}</p>
-                  <div className="mt-5 pt-5 border-t border-[color:var(--color-border)] flex flex-wrap gap-x-5 gap-y-2">
+                  <p className="text-meta font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{c.tag}</p>
+                  <h3 className="mt-3 text-2xl font-semibold tracking-tight">{c.client}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-fg-muted)] flex-1">{c.brief}</p>
+                  {c.results.length > 0 && <div className="mt-5 pt-5 border-t border-[color:var(--color-border)] flex flex-wrap gap-x-5 gap-y-2">
                     {c.results.map((r) => (
                       <div key={r.label} className="flex items-baseline gap-1.5">
-                        <span className="text-[15px] font-mono font-medium tracking-tight">{r.value}</span>
-                        <span className="text-[10px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{r.label}</span>
+                        <span className="text-copy font-mono font-medium tracking-tight">{r.value}</span>
+                        <span className="text-meta font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{r.label}</span>
                       </div>
                     ))}
-                  </div>
+                  </div>}
                   {c.brandSource && <a className="mt-2 self-start text-xs text-[color:var(--color-fg-muted)] underline underline-offset-2" href={c.brandSource.href} target="_blank" rel="noreferrer">{c.brandSource.label}</a>}
                   {c.videoCollection && (
-                    <a href={`#videos-${c.slug}`} className="mt-5 inline-flex items-center gap-2 self-start rounded-full border border-[color:var(--color-border-strong)] px-4 py-2 text-[12px] font-mono uppercase tracking-wider hover:text-[color:var(--color-red)] hover:border-[color:var(--color-red)] transition-colors">
-                      <span aria-hidden="true">▷</span> View ads ({portfolioVideos.filter(v => v.brand === c.client && v.streamId).length})
+                    <a href={`/services/${(c.slug === "arya" || c.slug === "kudos") ? "organic-videos" : "ai-videos"}#videos-${c.slug}`} className="mt-5 inline-flex items-center gap-2 self-start rounded-full border border-[color:var(--color-border-strong)] px-4 py-2 text-meta font-mono uppercase tracking-wider hover:text-[color:var(--color-red)] hover:border-[color:var(--color-red)] transition-colors">
+                      <span aria-hidden="true">▷</span> View ads ({portfolioVideos.filter(v => v.brand === c.client && (v.streamId || c.slug === "kudos")).length})
                     </a>
                   )}
                   {proof.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setActive({ images: proof, index: 0 })}
-                      className="mt-5 inline-flex items-center gap-2 self-start rounded-full border border-[color:var(--color-border-strong)] px-4 py-2 text-[12px] font-mono uppercase tracking-wider text-[color:var(--color-fg)] hover:text-[color:var(--color-red)] hover:border-[color:var(--color-red)] transition-colors"
+                      className="mt-5 inline-flex items-center gap-2 self-start rounded-full border border-[color:var(--color-border-strong)] px-4 py-2 text-meta font-mono uppercase tracking-wider text-[color:var(--color-fg)] hover:text-[color:var(--color-red)] hover:border-[color:var(--color-red)] transition-colors"
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                         <rect x="3" y="3" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.6" />
@@ -194,7 +161,53 @@ export function CaseStudies() {
                 </article>
               </FadeIn>
             );
+          };
+
+  return (
+    <section id="work" className="scroll-mt-16 section border-t border-[color:var(--color-border)]">
+      <div className="container-page">
+        <h2 className="text-[clamp(2.4rem,4.4vw,4.7rem)] leading-none text-center">Case studies &amp; winning ads</h2>
+        <div id="brand-campaigns" className="scroll-mt-24 mt-7 grid gap-x-6 gap-y-10 lg:grid-cols-3">
+          {featured.map(c => {
+            const story = featuredStories[c.slug];
+            const campaign = campaignStudies.find(study => study.slug === c.slug);
+            const edit = story.editId ? portfolioVideos.find(video => video.id === story.editId) : undefined;
+            const media = edit ?? deepDives[c.slug].winners[0];
+            return (
+              <article id={c.slug} key={c.slug} className="scroll-mt-24 border-t border-[color:var(--color-border-strong)] pt-5">
+                <h3 className="text-3xl">{c.client}</h3>
+                <p className="mt-1 text-sm text-[color:var(--color-fg-muted)]">{story.skill}</p>
+                <div className="winner-layout mt-4">
+                  <video controls playsInline preload="none" src={media.src} poster={media.poster} aria-label={`Watch an ad from ${c.client}`}
+                    className="w-full aspect-[9/16] object-contain bg-black" />
+                  <div className="min-w-0">
+                    <p className="case-result">{campaign?.metric ?? story.value}</p>
+                    <p className="mt-2 text-sm leading-snug">{campaign?.outcome ?? story.context}</p>
+                    <Link href={`/work/${c.slug}`} aria-label={`Read the ${c.client} case study`} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Read case study ↗</Link>
+                  </div>
+                </div>
+              </article>
+            );
           })}
+        </div>
+
+        <section id="winning-edits" className="mt-10 mb-10 scroll-mt-24">
+          <p className="eyebrow">Alessio Commerce</p>
+          <h3 className="mt-2 text-4xl">Five of my 101 winning ads</h3>
+          <p className="mt-2 mb-5 text-sm text-[color:var(--color-fg-muted)]">Results per creative from the campaign tracker. Each row covers its own run.</p>
+          <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+            {alessioWinners.map(w => <article key={w.id} className="border-t border-[color:var(--color-border-strong)] py-4">
+              <h4 className="text-2xl">{w.product}</h4>
+              <p className="text-sm text-[color:var(--color-fg-muted)]">{w.market} · {w.days} days · {w.id}</p>
+              <p className="mt-2"><strong className="text-3xl text-[color:var(--color-blue)]">{w.purchases}</strong> purchases</p>
+              <p className="text-sm">{(w.revenue / w.spend).toFixed(2)}× return on ad spend</p>
+            </article>)}
+          </div>
+          <Link className="inline-block mt-3 underline underline-offset-4" href="/work/alessio-commerce">See spend and revenue for each edit ↗</Link>
+        </section>
+        {/* Others — metric-forward cards + View proof lightbox */}
+        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {others.map(renderCase)}
         </div>
       </div>
 

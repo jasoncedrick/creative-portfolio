@@ -76,7 +76,7 @@ export function VideoSlot({ src, poster, label, className = "" }: VideoSlotProps
             </svg>
           </span>
           <span className="ph-label">{label}</span>
-          <span className="text-[10px] font-mono text-[color:var(--color-fg-dim)] tracking-wider">9:16</span>
+          <span className="text-meta font-mono text-[color:var(--color-fg-dim)] tracking-wider">9:16</span>
         </div>
       </div>
     );
@@ -155,7 +155,7 @@ export function VideoSlot({ src, poster, label, className = "" }: VideoSlotProps
           </span>
 
           {/* label */}
-          <span className="absolute bottom-2.5 left-0 right-0 px-2 text-center text-[10px] font-mono uppercase tracking-wider text-white/90">
+          <span className="absolute bottom-2.5 left-0 right-0 px-2 text-center text-meta font-mono uppercase tracking-wider text-white/90">
             {label}
           </span>
         </button>

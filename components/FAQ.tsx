@@ -25,7 +25,7 @@ export function FAQ() {
                 <FadeIn key={i} as="li" delay={i * 0.03}>
                   <details className="group border-b border-[color:var(--color-border)]">
                     <summary className="flex items-center justify-between gap-6 py-6 cursor-pointer list-none">
-                      <span className="text-[17px] md:text-[18px] font-medium tracking-tight pr-4">
+                      <span className="text-copy md:text-[18px] font-medium tracking-tight pr-4">
                         {f.q}
                       </span>
                       <span className="shrink-0 w-7 h-7 rounded-full border border-[color:var(--color-border-strong)] flex items-center justify-center group-open:bg-[color:var(--color-red)] group-open:text-[color:var(--color-bg)] group-open:border-[color:var(--color-red)] transition-all">
@@ -45,7 +45,7 @@ export function FAQ() {
                         </svg>
                       </span>
                     </summary>
-                    <div className="pb-6 pr-12 text-[15px] leading-relaxed text-[color:var(--color-fg-muted)]">
+                    <div className="pb-6 pr-12 text-copy leading-relaxed text-[color:var(--color-fg-muted)]">
                       {f.a}
                     </div>
                   </details>

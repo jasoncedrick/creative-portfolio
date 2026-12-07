@@ -15,10 +15,20 @@ export type DeepDive = {
   gallery?: string[];
 };
 
+// All Winners tracker, Creator = Cedric. Amounts are attributed euros.
+export const alessioWinners = [
+  { product: "EnduroFlex", market: "Germany", id: "W039", launch: "6 Dec 2025", days: 60, purchases: 814, spend: 15530.24, revenue: 30228.08 },
+  { product: "FurBuddy", market: "Germany", id: "W093", launch: "22 Nov 2025", days: 24, purchases: 594, spend: 7704.06, revenue: 17834 },
+  { product: "SkinVera", market: "Germany", id: "W569", launch: "12 Apr 2026", days: 85, purchases: 202, spend: 1143, revenue: 18670 },
+  { product: "AuraCool v1", market: "Israel", id: "W501", launch: "7 Jul 2026", days: 142, purchases: 82, spend: 2380.82, revenue: 10470.27 },
+  { product: "GlowTan", market: "Germany", id: "W068", launch: "13 Feb 2026", days: 37, purchases: 240, spend: 4766.44, revenue: 9720.31 },
+];
+const euros = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+
 export const deepDives: Record<string, DeepDive> = {
   "alessio-commerce": {
     slug: "alessio-commerce",
-    gallery: ["/testimonials/alessio-1.png", "/testimonials/alessio-2.png", "/testimonials/alessio-3.png", "/testimonials/alessio-4.png"],
+    gallery: ["https://jasonceddy.b-cdn.net/portfolio-11ce917279195d90.png", "https://jasonceddy.b-cdn.net/portfolio-45e0e33ba24808d8.png", "https://jasonceddy.b-cdn.net/portfolio-47e325678a683ace.png", "https://jasonceddy.b-cdn.net/portfolio-5390c73b52d8f847.png"],
     client: "Alessio Commerce Ltd",
     tag: "DTC supplement brand · 5 international markets · 16 months",
     intro:
@@ -32,6 +42,10 @@ export const deepDives: Record<string, DeepDive> = {
         "I built a creative pipeline structured around four layers: hook frameworks, problem-solution scripts, localized voiceover and copy adaptation, and aggressive iteration on winners.",
         "Hook frameworks were tested first. Once a hook started working in one market, I'd replicate the structure with localized references for the others — adapting the cultural cue, the currency, the measurement unit, and the visual references. The bones of the ad stayed the same. The skin changed market to market.",
         "Production was full-stack. Stock platforms, AI-generated B-roll, voiceover via tools and human VAs where it mattered, edited and delivered ready-to-launch. No raw footage required from the client.",
+      ]},
+      { heading: "Five winning edits, creative by creative", body: [
+        ...alessioWinners.map(w => `${w.product} · ${w.market} · ${w.id}. Launched ${w.launch}. In ${w.days} days this edit recorded ${w.purchases} purchases on ${euros.format(w.spend)} spend and ${euros.format(w.revenue)} revenue (${(w.revenue / w.spend).toFixed(2)}× ROAS).`),
+        "Source: Alessio’s All Winners tracker, filtered to the 101 entries credited to Cedric. These examples are included in the totals below. Profit after ad spend means attributed revenue less media spend, before product and operating costs."
       ]},
       { heading: "The results", body: [
         "Over 16 months, the pipeline shipped 101 winning ads (creatives that hit profitability targets in at least one market). Total attributable revenue was €325,376. Profit after ad spend, €190,567. Purchases, 7,285. Average ROAS of 2.41x across all 101 winners.",
@@ -47,9 +61,9 @@ export const deepDives: Record<string, DeepDive> = {
       { value: "5", label: "markets" },
     ],
     winners: [
-      { src: "/work/workalessio-1.mp4", poster: "/portfolio/workalessio-1.jpg", label: "META AD WINNER ITERATION" },
-      { src: "/work/workalessio-2.mp4", poster: "/portfolio/workalessio-2.jpg", label: "META AD WINNER ITERATION" },
-      { src: "/work/workalessio-3.mp4", poster: "/portfolio/workalessio-3.jpg", label: "META AD WINNER ITERATION" },
+      { src: "https://jasonceddy.b-cdn.net/portfolio-d374aaccde5076b9.mp4", poster: "https://jasonceddy.b-cdn.net/portfolio-5886dd22b9f5e004.jpg", label: "Dog grooming · demonstration hook" },
+      { src: "https://jasonceddy.b-cdn.net/portfolio-0580a4ba8eafcc8c.mp4", poster: "https://jasonceddy.b-cdn.net/portfolio-65be0ba500e72a0e.jpg", label: "Anatomy animation · cut to demonstration" },
+      { src: "https://jasonceddy.b-cdn.net/portfolio-fd99cd630016c6ae.mp4", poster: "https://jasonceddy.b-cdn.net/portfolio-cac351cfea131bd2.jpg", label: "Skin close-up · illustrated cutaway" },
     ],
 
     marketBreakdown: [
@@ -74,7 +88,7 @@ export const deepDives: Record<string, DeepDive> = {
   },
   "grit-media": {
     slug: "grit-media",
-    gallery: ["/work/grit-dashboard-1-month.png", "/testimonials/grit-1.png", "/testimonials/grit-2.png", "/testimonials/grit-3.png", "/testimonials/grit-4.png"],
+    gallery: ["https://jasonceddy.b-cdn.net/portfolio-c8d51ed84ef3e2f5.png", "https://jasonceddy.b-cdn.net/portfolio-aca0b3f1b013193c.png", "https://jasonceddy.b-cdn.net/portfolio-1e8bb795c52bc7e3.png", "https://jasonceddy.b-cdn.net/portfolio-7563a5c3c25a314d.png", "https://jasonceddy.b-cdn.net/portfolio-220646fc3fd79b15.png"],
     client: "Grit Media Collective LLC",
     tag: "US ad agency · Insurance vertical · 12 months",
     intro:
@@ -102,9 +116,9 @@ export const deepDives: Record<string, DeepDive> = {
       { value: "32.8%", label: "peak ROI" },
     ],
     winners: [
-    { src: "/work/workgrit-2.mp4", poster: "/portfolio/workgrit-2.jpg", label: "Winner LongForm" },
-    { src: "/work/workgrit-3.mp4", poster: "/portfolio/workgrit-3.jpg", label: "AI Winner ShortForm" },
-    { src: "/work/workgrit-1.mp4", poster: "/portfolio/workgrit-1.jpg", label: "AI Winner ShortForm" },
+    { src: "https://jasonceddy.b-cdn.net/portfolio-3735fc8de841dbd5.mp4", poster: "https://jasonceddy.b-cdn.net/portfolio-fe70c09553283bef.jpg", label: "Winner LongForm" },
+    { src: "https://jasonceddy.b-cdn.net/portfolio-715eca0a05e9917e.mp4", poster: "https://jasonceddy.b-cdn.net/portfolio-7f3b8aa83039088d.jpg", label: "AI Winner ShortForm" },
+    { src: "https://jasonceddy.b-cdn.net/portfolio-6868830b63272f57.mp4", poster: "https://jasonceddy.b-cdn.net/portfolio-8e15ffc30eea073c.jpg", label: "AI Winner ShortForm" },
     ],
 
     highlight: {
@@ -121,7 +135,7 @@ export const deepDives: Record<string, DeepDive> = {
   },
   "temporary-inked": {
     slug: "temporary-inked",
-    gallery: ["/work/tempinked-dashboard-30-days.png", "/testimonials/tempinked-1.png", "/testimonials/tempinked-2.png", "/testimonials/tempinked-3.png", "/testimonials/tempinked-4.png"],
+    gallery: ["https://jasonceddy.b-cdn.net/portfolio-3992eac442d3cd47.png", "https://jasonceddy.b-cdn.net/portfolio-89c4801c8838617b.png", "https://jasonceddy.b-cdn.net/portfolio-015be6c786737283.png", "https://jasonceddy.b-cdn.net/portfolio-626118a5be93e146.png", "https://jasonceddy.b-cdn.net/portfolio-87645f5ef868f791.png"],
     client: "TemporaryInked",
     tag: "DTC consumer products · Realistic temporary tattoos · Short-form ads",
     intro:
@@ -147,9 +161,9 @@ export const deepDives: Record<string, DeepDive> = {
       { value: "3", label: "platforms" },
     ],
     winners: [
-      { src: "/work/worktempinked-1.MP4", poster: "/portfolio/worktempinked-1.jpg", label: "WINNING CREATIVE" },
-      { src: "/work/worktempinked-2.mp4", poster: "/portfolio/worktempinked-2.jpg", label: "B-ROLL CREATIVE" },
-      { src: "/work/worktempinked-3.mp4", poster: "/portfolio/worktempinked-3.jpg", label: "AI VIDEO GENERATION" },
+      { src: "https://jasonceddy.b-cdn.net/portfolio-6e24cc34bf617557.mp4", poster: "https://jasonceddy.b-cdn.net/portfolio-56c52eae4b1c050d.jpg", label: "WINNING CREATIVE" },
+      { src: "https://jasonceddy.b-cdn.net/portfolio-4d23621a02c30eab.mp4", poster: "https://jasonceddy.b-cdn.net/portfolio-7d6c97fc926d4356.jpg", label: "B-ROLL CREATIVE" },
+      { src: "https://jasonceddy.b-cdn.net/portfolio-927ea400570387af.mp4", poster: "https://jasonceddy.b-cdn.net/portfolio-ee8cc5ab8eddad68.jpg", label: "AI VIDEO GENERATION" },
     ],
     highlight: {
       title: "Efficient CPA at consumer-product scale",

@@ -2,7 +2,7 @@
 
 export const site = {
   name: "Jason Cedrick",
-  role: "Short-Form Video Ads for DTC Brands",
+  role: "AI Videos, Organic Videos & Motion Graphics",
   email: "jcp.professional.work@gmail.com",
   whatsapp: "+639955098146",
   whatsappDisplay: "+63 995 509 8146",
@@ -12,14 +12,14 @@ export const site = {
   timezone: "GMT+8",
   available: true,
   metaDescription:
-    "Short-form video ad editor for DTC brands: UGC, TikTok and Meta ads. 101 winning ads, €325K revenue, 300+ ads across 5 markets. Based in the Philippines.",
+    "AI Videos, organic video editing and motion graphics for brands and creators. Explore product demos, real-person UGC, podcast edits and animated stories by Jason Cedrick.",
 };
 
 export const hero = {
   headline:
-    "Short-form video ads that scale DTC brands.",
+    "AI Videos. Organic Videos. Motion Graphics.",
   subhead:
-    "€325K revenue and €190K profit after ad spend from 101 winning ads across 5 markets. Hooks, UGC-style cuts, and localized variants, built for testing on Meta and TikTok.",
+    "Video creative for brands and creators: AI-led product demos, real-person content and animated stories. My work for Alessio generated €325K revenue and €190K profit after ad spend across 5 markets.",
   availability:
     "Currently available for short-term projects and ongoing creative retainers.",
   reel: [
@@ -41,12 +41,12 @@ export const stats = {
   primary: [
     { value: "€190K", label: "profit after ad spend" },
     { value: "€325K", label: "revenue driven" },
-    { value: "101", label: "winning ads" },
+    { value: "400", label: "winning ads" },
     { value: "7,285", label: "purchases driven" },
-    { value: "5", label: "markets" },
+    { value: "6", label: "markets" },
   ],
   secondary: [
-    { value: "300+", label: "ads produced in 12 months" },
+    { value: "1,000+", label: "ads produced in 12 months" },
     { value: "2,715", label: "conversions driven" },
     { value: "32.8%", label: "peak ROI single ad" },
     { value: "5", label: "languages localized" },
@@ -55,7 +55,7 @@ export const stats = {
 
 export const about = {
   intro: "Creative work is the thing I'd do for free. I just got good enough at it that people pay.",
-  photo: "/jason.jpg",
+  photo: "https://jasonceddy.b-cdn.net/portfolio-d498eca27da2c8b0.jpg",
   paragraphs: [
     "I'm Jason Cedrick, 21, based in the Philippines. I produce short-form video content for two kinds of clients: eCommerce brands that need ad creative that actually converts, and founders building authority through personal branding content.",
     "My ads have driven over €325K in revenue, €190K in profit after ad spend, and 7,285 purchases across 5 international markets for a DTC supplement brand. I've produced 300+ ad creatives in a single year for a US-based ad agency in the insurance vertical. I also handle social media management, localization, and full creative production end to end.",
@@ -73,34 +73,34 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    id: "ads",
-    title: "Short-Form Ad Creatives",
-    audience: "For DTC and eCommerce brands.",
-    body: "Hooks, B-roll, voiceover-driven ads, UGC-style cuts, and product-led content built for Meta Ads, TikTok Ads, YouTube Shorts, and Instagram Reels. Built for ROAS, not for awards. Iteration-friendly. Multiple variants per concept. Format-ready for testing.",
+    id: "ai-videos",
+    title: "AI Videos",
+    audience: "For brands that need AI UGC and animated stories.",
+    body: "AI UGC, character animation, animated product stories, product demonstrations, unboxing sequences and lifestyle visuals. From the opening hook to the product close-up, each edit is built around your brief and brand.",
   },
   {
-    id: "brand",
-    title: "Personal Brand Content",
-    audience: "For founders, executives, and creators building authority.",
-    body: "Short-form video that turns thought leadership into consistent presence on LinkedIn, Instagram, TikTok, and YouTube. Captions, hook engineering, B-roll selection, brand consistency across every post. You record once a month, I post you every week.",
+    id: "organic-videos",
+    title: "Organic Videos",
+    audience: "For brands, founders and creators.",
+    body: "Real-person UGC, podcast clips, talking-head edits, vlogs and event recaps. Editing, captions, B-roll and pacing for social feeds, with variants for paid campaigns when needed. Content planning and social management are also available.",
   },
   {
-    id: "social",
-    title: "Social Media Management",
-    audience: "End-to-end content systems.",
-    body: "Strategy, calendars, scheduling, design, video, copy. Brand-consistent across platforms. Scheduling handled through Buffer and similar tools. Performance reviewed monthly and adjusted.",
+    id: "motion-graphics",
+    title: "Motion Graphics",
+    audience: "For products and stories that benefit from animation.",
+    body: "Animated typography, graphic overlays and visual design for video. AI-generated character stories are grouped separately under AI Videos.",
   },
   {
     id: "localization",
     title: "Localization & Translation",
     audience: "For brands going international.",
-    body: "Ad creative adapted into German, Danish, Swedish, French, Hebrew, and English. Not just translation. Cultural adaptation, currency, measurement, and reference shifts so the copy feels native. Saves you the cost of hiring local editors per market.",
+    body: "Ad creative adapted into German, Danish, Swedish, French, Hebrew and English, including currencies, measurements and regional references.",
   },
   {
     id: "production",
     title: "Full Creative Production",
-    audience: "For when you want a finished creative, not a project.",
-    body: "Concept, scripting, sourcing, footage selection, AI-generated assets, voiceover, editing, design, and delivery. You provide the brief. I deliver the ad. No production days, no asset libraries to manage, no back and forth on missing files.",
+    audience: "From the brief to the finished video.",
+    body: "Concept, scripting, sourcing, AI-generated assets, voiceover, editing and delivery. One production workflow across all three specialties.",
   },
 ];
 
@@ -132,17 +132,72 @@ export const caseStudies: CaseStudy[] = [
     brandSource: { label: "¹ Audience reported by Arya", href: "https://www.arya.fyi/mothersday/" },
   },
   {
+    "slug": "kudos",
+    "client": "Kudos",
+    "tag": "US shopping rewards · Video editing",
+    "brief": "I edited five creator ads for Kudos. In the street skit, I cut from the conversation to the app. The rewards explainer opens with multiple characters before moving into a product walkthrough.",
+    "did": "Video editing",
+    "imageHint": "",
+    "results": [
+      {
+        "value": "5",
+        "label": "Creator edits"
+      }
+    ],
+    brandSource: { label: "Kudos reports 500,000+ members and 10,000+ reviews", href: "https://www.joinkudos.com/explore" },
+    "videoCollection": true
+  },
+  {
+    "slug": "weward",
+    "client": "WeWard",
+    "tag": "Walking rewards · Video editing",
+    "brief": "I edited videos for WeWard, the app that rewards people for walking.",
+    "did": "Video editing",
+    "imageHint": "",
+    "results": [],
+    "brandSource": {
+      "label": "About WeWard",
+      "href": "https://www.wewardapp.com/"
+    }
+  },
+  {
+    "slug": "bidbus",
+    "client": "Bidbus",
+    "tag": "Automotive marketplace · Video editing",
+    "brief": "I edited videos for Bidbus, where local dealers bid on cars listed by their owners.",
+    "did": "Video editing",
+    "imageHint": "",
+    "results": [],
+    "brandSource": {
+      "label": "About Bidbus",
+      "href": "https://www.bidbus.com/"
+    }
+  },
+  {
+    "slug": "globalcomix",
+    "client": "GlobalComix",
+    "tag": "Digital publishing · Video editing",
+    "brief": "I edited videos for GlobalComix, the digital reading platform for comics and manga.",
+    "did": "Video editing",
+    "imageHint": "",
+    "results": [],
+    "brandSource": {
+      "label": "About GlobalComix",
+      "href": "https://globalcomix.com/"
+    }
+  },
+  {
     slug: "sawinery", client: "Sawinery",
     tag: "Woodworking · Holiday gifting · AI animation",
     brief: "Sawinery makes tools and publishes reviews for woodworkers. I helped expand its holiday gift campaign with three animated stories, each edited for vertical and square placements.",
     did: "Vertical video production and editing.", imageHint: "",
     videoCollection: true,
     results: [{ value: "3", label: "Ad concepts" }, { value: "2", label: "Formats per ad" }],
-    brandSource: { label: "About Sawinery", href: "https://www.sawinery.net/pages/about-us" },
+    brandSource: { label: "Sawinery reports a 4.9/5 rating from 300+ verified brand reviews", href: "https://www.sawinery.net/products/gifts-for-woodworkers?variant=52384903856404" },
   },
   {
     slug: "rosani", client: "Rosani",
-    tag: "Haircare · AI UGC · Product demos",
+    tag: "Haircare · AI Videos · Product demos",
     brief: "Three creator-led edits from Rosani’s hair breakage campaign, pairing on-camera hooks with product and hair-detail shots.",
     did: "Vertical video production and editing.", imageHint: "",
     videoCollection: true,
@@ -224,10 +279,10 @@ export const caseStudies: CaseStudy[] = [
       "Grew and maintained an active community of 10,100+ Instagram followers and 1,000+ LinkedIn followers with a recognizable, professional brand voice.",
     imageHint: "IBB carousel/infographic designs (from PDF p.9)",
     proof: [
-      "/work/ibb-1.png",
-      "/work/ibb-2.png",
-      "/work/ibb-3.png",
-      "/work/ibb-4.png",
+      "https://jasonceddy.b-cdn.net/portfolio-5e72a3198a5a4f4f.png",
+      "https://jasonceddy.b-cdn.net/portfolio-b4b7f84280b46a63.png",
+      "https://jasonceddy.b-cdn.net/portfolio-595602e1ec473bec.png",
+      "https://jasonceddy.b-cdn.net/portfolio-bffbdf1c45d2f7a1.png",
     ],
   },
   {
@@ -245,9 +300,9 @@ export const caseStudies: CaseStudy[] = [
       "Content supported visibility growth and app download campaigns. Worked alongside the marketing team to maintain brand consistency.",
     imageHint: "App promo video still / editing timeline (from PDF p.7)",
     proof: [
-      "/work/flitsboek-1.png",
-      "/work/flitsboek-2.png",
-      "/work/flitsboek-3.png",
+      "https://jasonceddy.b-cdn.net/portfolio-41153f79b0b375a2.png",
+      "https://jasonceddy.b-cdn.net/portfolio-3dcbf407289fb9c2.png",
+      "https://jasonceddy.b-cdn.net/portfolio-fd9f95de07d94eda.png",
     ],
   },
   {
@@ -265,10 +320,10 @@ export const caseStudies: CaseStudy[] = [
       "Scaled the brand's Instagram to 5,000+ followers and established a strong, trusted local online presence.",
     imageHint: "Health graphics + Meta Business Suite insights (from PDF p.11)",
     proof: [
-      "/work/surehealth-1.png",
-      "/work/surehealth-2.png",
-      "/work/surehealth-3.png",
-      "/work/surehealth-4.png",
+      "https://jasonceddy.b-cdn.net/portfolio-22acafa9d67bbd9c.png",
+      "https://jasonceddy.b-cdn.net/portfolio-b26073d768d02903.png",
+      "https://jasonceddy.b-cdn.net/portfolio-e456957fd7acdb96.png",
+      "https://jasonceddy.b-cdn.net/portfolio-42503a3a9179ba85.png",
     ],
   },
   {
@@ -287,7 +342,7 @@ export const caseStudies: CaseStudy[] = [
       "Grew the channel from 20 to 2,000 subscribers in 1 month. 36,000+ video views generated during the growth period.",
     imageHint: "YouTube analytics graph + thumbnails (from PDF p.4)",
     proof: [
-      "/work/geobravotv-1.png",
+      "https://jasonceddy.b-cdn.net/portfolio-d81d4f7a4168e08f.png",
     ],
   },
 ];
@@ -348,10 +403,10 @@ export const testimonials: Testimonial[] = [
     name: "Alessio Commerce",
     role: "DTC supplement brand (EU)",
     proof: [
-      "/testimonials/alessio-1.png",
-      "/testimonials/alessio-2.png",
-      "/testimonials/alessio-3.png",
-      "/testimonials/alessio-4.png",
+      "https://jasonceddy.b-cdn.net/portfolio-11ce917279195d90.png",
+      "https://jasonceddy.b-cdn.net/portfolio-45e0e33ba24808d8.png",
+      "https://jasonceddy.b-cdn.net/portfolio-47e325678a683ace.png",
+      "https://jasonceddy.b-cdn.net/portfolio-5390c73b52d8f847.png",
     ],
   },
   {
@@ -359,10 +414,10 @@ export const testimonials: Testimonial[] = [
     name: "Grit Media",
     role: "Performance ad agency (US)",
     proof: [
-      "/testimonials/grit-1.png",
-      "/testimonials/grit-2.png",
-      "/testimonials/grit-3.png",
-      "/testimonials/grit-4.png",
+      "https://jasonceddy.b-cdn.net/portfolio-aca0b3f1b013193c.png",
+      "https://jasonceddy.b-cdn.net/portfolio-1e8bb795c52bc7e3.png",
+      "https://jasonceddy.b-cdn.net/portfolio-7563a5c3c25a314d.png",
+      "https://jasonceddy.b-cdn.net/portfolio-220646fc3fd79b15.png",
     ],
   },
   {
@@ -370,10 +425,10 @@ export const testimonials: Testimonial[] = [
     name: "TemporaryInked",
     role: "DTC consumer brand",
     proof: [
-      "/testimonials/tempinked-1.png",
-      "/testimonials/tempinked-2.png",
-      "/testimonials/tempinked-3.png",
-      "/testimonials/tempinked-4.png",
+      "https://jasonceddy.b-cdn.net/portfolio-89c4801c8838617b.png",
+      "https://jasonceddy.b-cdn.net/portfolio-015be6c786737283.png",
+      "https://jasonceddy.b-cdn.net/portfolio-626118a5be93e146.png",
+      "https://jasonceddy.b-cdn.net/portfolio-87645f5ef868f791.png",
     ],
   },
 ];

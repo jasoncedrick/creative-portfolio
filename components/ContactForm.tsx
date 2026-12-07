@@ -1,13 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { site } from "@/lib/content";
+import { useRef, useState } from "react";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+const otherServices = [
+  { name: "Graphic Design", detail: "Ad graphics, social posts, and campaign visuals." },
+  { name: "Website Development", detail: "Responsive websites and landing pages." },
+  { name: "Full-stack Development", detail: "Web applications, databases, and API integrations." },
+  { name: "Social Media Management", detail: "Content planning, publishing, and channel management." },
+];
+
 const projectTypes = [
-  "Short-form ad creatives",
-  "Personal brand content",
-  "Social media management",
+  "AI UGC",
+  "Organic Videos",
+  "Motion Graphics",
+  ...otherServices.map(service => service.name),
   "Localization & translation",
   "Full creative production",
   "Something else",
@@ -31,13 +40,16 @@ const budgets = [
 ];
 
 const fieldClass =
-  "w-full rounded-[10px] border border-[color:var(--color-border-strong)] bg-[color:var(--color-bg)] px-3.5 py-3 text-[14px] text-[color:var(--color-fg)] placeholder:text-[color:var(--color-fg-dim)] outline-none transition-colors focus:border-[color:var(--color-red)]";
+  "w-full rounded-[10px] border border-[color:var(--color-border-strong)] bg-[color:var(--color-bg)] px-3.5 py-3 text-sm text-[color:var(--color-fg)] placeholder:text-[color:var(--color-fg-dim)] outline-none transition-colors focus:border-[color:var(--color-red)]";
 
 const labelClass =
-  "text-[11px] font-mono uppercase tracking-wider text-[color:var(--color-fg-faint)]";
+  "text-meta font-mono uppercase tracking-wider text-[color:var(--color-fg-faint)]";
 
-export function ContactForm() {
+export function ContactForm({ initialProjectType = "" }: { initialProjectType?: string }) {
+  const [projectType, setProjectType] = useState(initialProjectType);
+  const serviceField = useRef<HTMLSelectElement>(null);
   const [status, setStatus] = useState<Status>("idle");
+  const [emailDraft, setEmailDraft] = useState("");
   const [error, setError] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -48,6 +60,7 @@ export function ContactForm() {
     const data = Object.fromEntries(new FormData(form).entries());
 
     // Client-side guard so people get an answer without a round-trip.
+    setEmailDraft("");
     if (!data.name || !data.email || !data.message) {
       setStatus("error");
       setError("Add your name, email, and a short message so I can reply.");
@@ -71,7 +84,11 @@ export function ContactForm() {
 
       setStatus("success");
       form.reset();
+      setProjectType(initialProjectType);
     } catch (err) {
+      const details = [data.projectType, data.engagement, data.budget].filter(Boolean).join(" · ");
+      const body = [data.message, details, data.name, data.email].filter(Boolean).join("\n\n");
+      setEmailDraft(`mailto:${site.email}?subject=Project%20brief&body=${encodeURIComponent(body)}`);
       setStatus("error");
       setError(
         err instanceof Error
@@ -90,14 +107,14 @@ export function ContactForm() {
           </svg>
         </span>
         <h3 className="text-[20px] font-display font-semibold tracking-tight">Message sent.</h3>
-        <p className="text-[15px] text-[color:var(--color-fg-muted)] max-w-[42ch]">
+        <p className="text-copy text-[color:var(--color-fg-muted)] max-w-[42ch]">
           I&apos;ll reply within 24 hours, every business day. Check your spam folder if you don&apos;t
           hear back — sometimes the first email lands there.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-2 text-[13px] font-mono text-[color:var(--color-fg-faint)] hover:text-[color:var(--color-fg)] transition-colors"
+          className="mt-2 text-sm font-mono text-[color:var(--color-fg-faint)] hover:text-[color:var(--color-fg)] transition-colors"
         >
           Send another →
         </button>
@@ -106,6 +123,7 @@ export function ContactForm() {
   }
 
   return (
+    <div>
     <form onSubmit={handleSubmit} noValidate className="card p-6 md:p-7 flex flex-col gap-5">
       {/* Honeypot — hidden from humans, catches bots. Named so autofill ignores it. */}
       <div aria-hidden className="absolute w-px h-px overflow-hidden -left-[9999px]">
@@ -115,6 +133,13 @@ export function ContactForm() {
         </label>
       </div>
 
+        <div className="flex flex-col gap-2">
+          <label htmlFor="cf-type" className={labelClass}>What you need</label>
+          <select id="cf-type" name="projectType" ref={serviceField} value={projectType} onChange={event => setProjectType(event.target.value)} className={`${fieldClass} appearance-none`}>
+            <option value="" disabled>Select one</option>
+            {projectTypes.map((t) => <option key={t} value={t}>{t}</option>)}
+          </select>
+        </div>
       <div className="grid sm:grid-cols-2 gap-5">
         <div className="flex flex-col gap-2">
           <label htmlFor="cf-name" className={labelClass}>Name</label>
@@ -126,14 +151,14 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div className="flex flex-col gap-2">
-          <label htmlFor="cf-type" className={labelClass}>What you need</label>
-          <select id="cf-type" name="projectType" defaultValue="" className={`${fieldClass} appearance-none`}>
-            <option value="" disabled>Select one</option>
-            {projectTypes.map((t) => <option key={t} value={t}>{t}</option>)}
-          </select>
-        </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="cf-message" className={labelClass}>The brief</label>
+        <textarea id="cf-message" name="message" required rows={5} placeholder="What are you building, and what do you need from me?" className={`${fieldClass} resize-y min-h-[120px]`} />
+      </div>
+
+      <details>
+        <summary className="cursor-pointer text-sm font-semibold">Add engagement or budget (optional)</summary>
+      <div className="grid sm:grid-cols-2 gap-5 mt-4">
         <div className="flex flex-col gap-2">
           <label htmlFor="cf-engagement" className={labelClass}>Engagement</label>
           <select id="cf-engagement" name="engagement" defaultValue="" className={`${fieldClass} appearance-none`}>
@@ -141,7 +166,7 @@ export function ContactForm() {
             {engagements.map((e) => <option key={e} value={e}>{e}</option>)}
           </select>
         </div>
-        <div className="flex flex-col gap-2 sm:col-span-2 lg:col-span-1">
+        <div className="flex flex-col gap-2">
           <label htmlFor="cf-budget" className={labelClass}>Budget <span className="normal-case text-[color:var(--color-fg-dim)]">(optional)</span></label>
           <select id="cf-budget" name="budget" defaultValue="" className={`${fieldClass} appearance-none`}>
             <option value="" disabled>Select a range</option>
@@ -150,21 +175,34 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor="cf-message" className={labelClass}>The brief</label>
-        <textarea id="cf-message" name="message" required rows={5} placeholder="What are you building, and what do you need from me?" className={`${fieldClass} resize-y min-h-[120px]`} />
-      </div>
+      </details>
 
       {status === "error" && (
-        <p role="alert" className="text-[13px] text-[color:var(--color-red)] font-mono">{error}</p>
+        <p role="alert" className="text-sm text-[color:var(--color-red)] font-mono">{error}</p>
       )}
 
+      {status === "error" && emailDraft && <a className="underline" href={emailDraft}>Open this brief in email ↗</a>}
+
       <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-        <button type="submit" disabled={status === "submitting"} className="btn-primary text-[15px] px-6 py-3.5 disabled:opacity-60 disabled:cursor-not-allowed">
+        <button type="submit" disabled={status === "submitting"} className="btn-primary text-copy px-6 py-3.5 disabled:opacity-60 disabled:cursor-not-allowed">
           {status === "submitting" ? "Sending…" : "Send message"}
         </button>
-        <p className="text-[12px] font-mono text-[color:var(--color-fg-dim)]">Reply within 24h · every business day</p>
+        <p className="text-meta font-mono text-[color:var(--color-fg-dim)]">Reply within 24h · every business day</p>
       </div>
     </form>
+    <details className="mt-6 border-t border-[color:var(--color-border-strong)] pt-4">
+      <summary className="cursor-pointer text-xl font-semibold">Other services</summary>
+      <div className="mt-3 grid sm:grid-cols-2 gap-3">
+        {otherServices.map(service => <button key={service.name} type="button" className="card p-4 text-left" onClick={() => {
+          setProjectType(service.name);
+          serviceField.current?.focus({ preventScroll: true });
+          serviceField.current?.scrollIntoView({ block: "center" });
+        }}>
+          <strong>{service.name} ↗</strong>
+          <span className="block mt-1 text-sm text-[color:var(--color-fg-muted)]">{service.detail}</span>
+        </button>)}
+      </div>
+    </details>
+    </div>
   );
 }

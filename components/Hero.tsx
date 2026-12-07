@@ -1,73 +1,84 @@
-import { hero, site } from "@/lib/content";
-import { FadeIn } from "./FadeIn";
-import { VideoSlot } from "./VideoSlot";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { portfolioVideos } from "@/lib/portfolio";
+
+import Link from "next/link";
+import { AnimatedCounter } from "./AnimatedCounter";
+import { ServiceCards } from "./ServiceCards";
 
 export function Hero() {
-  const waLink = `https://wa.me/${site.whatsapp.replace(/[^0-9]/g, "")}`;
+  const previews = useRef<HTMLDivElement>(null);
+  const [charactersPaused, setCharactersPaused] = useState(false);
+
+  useEffect(() => {
+    const clips = Array.from(previews.current?.querySelectorAll("video") ?? []);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const visible = new Set<Element>();
+
+    const updatePlayback = () => {
+      for (const clip of clips) {
+        if (charactersPaused || reducedMotion.matches || document.hidden || !visible.has(clip)) {
+          clip.pause();
+        } else {
+          void clip.play().catch(() => {});
+        }
+      }
+    };
+
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      updatePlayback();
+    }, { threshold: 0.4 });
+
+    clips.forEach(clip => observer.observe(clip));
+    reducedMotion.addEventListener("change", updatePlayback);
+    document.addEventListener("visibilitychange", updatePlayback);
+    return () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener("change", updatePlayback);
+      document.removeEventListener("visibilitychange", updatePlayback);
+      clips.forEach(clip => clip.pause());
+    };
+  }, [charactersPaused]);
 
   return (
-    <section className="relative pt-24 md:pt-26 pb-12 md:pb-16 overflow-hidden">
-      <div className="absolute inset-0 bg-grid pointer-events-none opacity-50" aria-hidden />
-      <div className="absolute inset-0 bg-radial-fade pointer-events-none" aria-hidden />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color:var(--color-border-strong)] to-transparent" aria-hidden />
-
-      <div className="container-page relative">
-        <FadeIn>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[color:var(--color-border-strong)] bg-[color:var(--color-bg-elev)]/60 backdrop-blur-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-[color:var(--color-red)] opacity-60 animate-ping" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[color:var(--color-red)]" />
-            </span>
-            <span className="text-[12px] font-mono tracking-wide text-[color:var(--color-fg-muted)]">AVAILABLE FOR PROJECTS</span>
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={0.05}>
-          <h1 className="mt-7 text-[36px] leading-[1.05] md:text-[52px] lg:text-[60px] lg:leading-[1.0] tracking-tight font-bold max-w-6xl">
-            Short-form video ads that <span className="text-[color:var(--color-red)]">scale DTC brands</span>.
+    <section id="services" aria-label="Video editing services">
+      <div className="portfolio-hook container-page">
+        <div className="hook-heading">
+          <h1 className="headline-services">
+            <Link href="/services/ai-videos"><b>AI UGC,</b></Link>{" "}<Link href="/services/organic-videos"><b>Organic Videos</b></Link>
+            {" "}<span><Link href="/services/motion-graphics"><b>&amp; Motion Graphics</b></Link></span>
+            <small className="block mt-3 text-lg md:text-2xl font-sans font-semibold normal-case tracking-normal leading-snug">2,000+ videos made · Averaging 50–70 videos per month</small>
           </h1>
-        </FadeIn>
-
-        <FadeIn delay={0.12}>
-          <p className="mt-7 text-[16px] md:text-[18px] leading-relaxed text-[color:var(--color-fg-muted)] max-w-[56ch]">
-            {hero.subhead}{" "}
-            <a href="/work/alessio-commerce" className="underline underline-offset-4 text-[color:var(--color-fg)]">See the Alessio case study</a>
-          </p>
-        </FadeIn>
-
-        <FadeIn delay={0.18}>
-          <div className="mt-9 flex flex-col sm:flex-row gap-3">
-            <a href={`mailto:${site.email}`} className="btn-primary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              Email Me
-            </a>
-            <a href="#videos" className="btn-secondary">Explore the video library ↗</a>
-            <a href={waLink} target="_blank" rel="noreferrer" className="btn-secondary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20.5 3.5A11 11 0 003 19l-1 4 4-1A11 11 0 1020.5 3.5z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              Message on WhatsApp
-            </a>
+          <div className="hook-pitch">
+            <p>I turn product briefs and creator footage into videos for eCommerce brands, founders, and their agencies.</p>
+            <a className="btn-primary" href="#contact">Send a project brief ↗</a>
           </div>
-        </FadeIn>
-
-        <FadeIn delay={0.24}>
-          <p className="mt-6 text-[13px] text-[color:var(--color-fg-faint)] font-mono">{hero.availability}</p>
-        </FadeIn>
-
-        <FadeIn delay={0.3}>
-          <div className="mt-8 md:mt-10">
-            <div className="flex items-center justify-between mb-5">
-              <p className="eyebrow">SHOWREEL · 2026</p>
-              <p className="text-[11px] font-mono text-[color:var(--color-fg-dim)]">{hero.reel.length} selects · vertical</p>
-            </div>
-            <div className="-mx-5 px-5 md:mx-0 md:px-0 overflow-x-auto md:overflow-visible">
-              <div className="flex md:grid md:grid-cols-5 gap-3 md:gap-4 w-max md:w-full">
-                {hero.reel.map((r, i) => (
-                  <VideoSlot key={i} src={r.src} poster={r.poster} label={r.label} className="w-[150px] md:w-auto shrink-0" />
-                ))}
-              </div>
-            </div>
+        </div>
+        <dl className="hook-results" aria-label="Portfolio results">
+          <div><dt>Winning ads</dt><dd><span className="stat-measure">400</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value="400" durationMs={950} once /></span></dd></div>
+          <div><dt>Ads produced in 12 months</dt><dd><span className="stat-measure">1,000+</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value="1,000+" durationMs={950} once /></span></dd></div>
+          <div><dt>Markets</dt><dd><span className="stat-measure">6</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value="6" durationMs={950} once /></span></dd></div>
+        </dl>
+      </div>
+      <div className="opening-stage">
+        <div className="opening-collection">
+          <h2 className="sr-only">Creative services</h2>
+          <div ref={previews} className="selection-grid"><ServiceCards /></div>
+        </div>
+        <div className="opening-foot">
+          <a href="#videos">Browse all {portfolioVideos.length} projects ↓</a>
+          <div className="opening-actions">
+            <button className="motion-reduce:hidden" type="button" onClick={() => setCharactersPaused(paused => !paused)}>
+              {charactersPaused ? "Play characters" : "Pause characters"}
+            </button>
+            <a href="#work">See the winning ads ↓</a>
           </div>
-        </FadeIn>
+        </div>
       </div>
     </section>
   );

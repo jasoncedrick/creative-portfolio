@@ -20,27 +20,27 @@ export function DeepDiveLayout({ dive }: { dive: DeepDive }) {
     <>
       <Nav />
          <EscBack />
-      <main className="pt-24 md:pt-32">
+      <main className="pt-24 md:pt-28">
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 bg-grid opacity-50 pointer-events-none" aria-hidden />
           <div className="absolute inset-0 bg-radial-fade pointer-events-none" aria-hidden />
           <div className="container-page relative pb-12">
             <FadeIn>
-              <Link href="/#work" className="inline-flex items-center gap-2 text-[12px] font-mono text-[color:var(--color-fg-muted)] hover:text-[color:var(--color-red)] transition-colors uppercase tracking-wider">
+              <Link href="/#work" className="inline-flex items-center gap-2 text-meta font-mono text-[color:var(--color-fg-muted)] hover:text-[color:var(--color-red)] transition-colors uppercase tracking-wider">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
                   <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 Back to work
               </Link>
             </FadeIn>
-            <FadeIn delay={0.05}><p className="mt-8 eyebrow">{dive.tag}</p></FadeIn>
+            <FadeIn delay={0.05}><p className="mt-6 eyebrow">{dive.tag}</p></FadeIn>
             <FadeIn delay={0.1}>
-              <h1 className="mt-5 text-[44px] md:text-[72px] lg:text-[88px] leading-[1.0] tracking-tight font-bold">
+              <h1 className="mt-2 text-[44px] md:text-[72px] lg:text-[88px] leading-[1.0] tracking-tight font-bold">
                 {dive.client}
               </h1>
             </FadeIn>
             <FadeIn delay={0.15}>
-              <p className="mt-8 text-[17px] md:text-[20px] leading-relaxed text-[color:var(--color-fg-muted)] max-w-[60ch]">
+              <p className="mt-4 text-copy md:text-[20px] leading-relaxed text-[color:var(--color-fg-muted)] max-w-[60ch]">
                 {dive.intro}
               </p>
             </FadeIn>
@@ -56,7 +56,7 @@ export function DeepDiveLayout({ dive }: { dive: DeepDive }) {
                     <div className="text-[28px] md:text-[34px] leading-none font-mono font-medium tracking-tight">
                       <AnimatedCounter value={s.value} />
                     </div>
-                    <div className="text-[11px] text-[color:var(--color-fg-faint)] font-mono uppercase tracking-wider">{s.label}</div>
+                    <div className="text-meta text-[color:var(--color-fg-faint)] font-mono uppercase tracking-wider">{s.label}</div>
                   </div>
                 </FadeIn>
               ))}
@@ -97,7 +97,7 @@ export function DeepDiveLayout({ dive }: { dive: DeepDive }) {
                     <h2 className="mt-3 text-[28px] md:text-[36px] leading-tight tracking-tight font-semibold">{sec.heading}</h2>
                     <div className="mt-6 space-y-5">
                       {sec.body.map((p, j) => (
-                        <p key={j} className="text-[17px] md:text-[18px] leading-relaxed text-[color:var(--color-fg-muted)]">{p}</p>
+                        <p key={j} className="text-copy md:text-[18px] leading-relaxed text-[color:var(--color-fg-muted)]">{p}</p>
                       ))}
                     </div>
                   </div>
@@ -116,9 +116,9 @@ export function DeepDiveLayout({ dive }: { dive: DeepDive }) {
                 {dive.marketBreakdown.map((m, i) => (
                   <FadeIn key={m.market} as="li" delay={i * 0.04}>
                     <div className="bg-[color:var(--color-bg)] p-6 h-full flex flex-col gap-3 hover:bg-[color:var(--color-bg-elev)] transition-colors">
-                      <p className="text-[11px] font-mono text-[color:var(--color-blue)] tracking-wider uppercase">Market 0{i + 1}</p>
+                      <p className="text-meta font-mono text-[color:var(--color-blue)] tracking-wider uppercase">Market 0{i + 1}</p>
                       <h3 className="text-[18px] font-semibold tracking-tight">{m.market}</h3>
-                      {m.note && <p className="text-[13px] leading-relaxed text-[color:var(--color-fg-muted)]">{m.note}</p>}
+                      {m.note && <p className="text-sm leading-relaxed text-[color:var(--color-fg-muted)]">{m.note}</p>}
                     </div>
                   </FadeIn>
                 ))}
@@ -135,12 +135,12 @@ export function DeepDiveLayout({ dive }: { dive: DeepDive }) {
                 <div className="relative">
                   <p className="eyebrow text-[color:var(--color-red)]">HIGHLIGHT</p>
                   <h2 className="mt-4 text-[32px] md:text-[48px] tracking-tight font-semibold max-w-[18ch]">{dive.highlight.title}</h2>
-                  <p className="mt-6 text-[16px] md:text-[18px] leading-relaxed text-[color:var(--color-fg-muted)] max-w-[60ch]">{dive.highlight.body}</p>
+                  <p className="mt-6 text-copy md:text-[18px] leading-relaxed text-[color:var(--color-fg-muted)] max-w-[60ch]">{dive.highlight.body}</p>
                   <div className="mt-10 pt-8 border-t border-[color:var(--color-border)] grid grid-cols-2 md:grid-cols-4 gap-6">
                     {dive.highlight.stats.map((s) => (
                       <div key={s.label}>
                         <div className="text-[28px] md:text-[36px] font-mono font-medium tracking-tight"><AnimatedCounter value={s.value} /></div>
-                        <div className="mt-1.5 text-[11px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{s.label}</div>
+                        <div className="mt-1.5 text-meta font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{s.label}</div>
                       </div>
                     ))}
                   </div>
@@ -157,21 +157,21 @@ export function DeepDiveLayout({ dive }: { dive: DeepDive }) {
             <div className="grid sm:grid-cols-2 gap-5">
               <FadeIn>
                 <Link href={`/work/${prev.slug}`} className="card card-link block h-full p-7 group">
-                  <span className="inline-flex items-center gap-2 text-[11px] font-mono text-[color:var(--color-fg-faint)] group-hover:text-[color:var(--color-red)] uppercase tracking-wider transition-colors">
+                  <span className="inline-flex items-center gap-2 text-meta font-mono text-[color:var(--color-fg-faint)] group-hover:text-[color:var(--color-red)] uppercase tracking-wider transition-colors">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     Previous
                   </span>
-                  <p className="mt-4 text-[10px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{prev.tag}</p>
+                  <p className="mt-4 text-meta font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{prev.tag}</p>
                   <h3 className="mt-2 text-[22px] md:text-[26px] font-semibold tracking-tight">{prev.client}</h3>
                 </Link>
               </FadeIn>
               <FadeIn delay={0.05}>
                 <Link href={`/work/${next.slug}`} className="card card-link block h-full p-7 group sm:text-right">
-                  <span className="inline-flex items-center gap-2 text-[11px] font-mono text-[color:var(--color-fg-faint)] group-hover:text-[color:var(--color-red)] uppercase tracking-wider transition-colors sm:flex-row-reverse">
+                  <span className="inline-flex items-center gap-2 text-meta font-mono text-[color:var(--color-fg-faint)] group-hover:text-[color:var(--color-red)] uppercase tracking-wider transition-colors sm:flex-row-reverse">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M19 12l-7-7M19 12l-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     Next
                   </span>
-                  <p className="mt-4 text-[10px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{next.tag}</p>
+                  <p className="mt-4 text-meta font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{next.tag}</p>
                   <h3 className="mt-2 text-[22px] md:text-[26px] font-semibold tracking-tight">{next.client}</h3>
                 </Link>
               </FadeIn>

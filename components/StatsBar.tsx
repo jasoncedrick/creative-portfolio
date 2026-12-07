@@ -11,10 +11,10 @@ export function StatsBar() {
           {stats.primary.map((s, i) => (
             <FadeIn key={s.label} delay={i * 0.05}>
               <div className="flex flex-col gap-2">
-                <div className="text-[34px] md:text-[42px] leading-none font-mono font-medium tracking-tight">
+                <div className="text-[34px] md:text-[42px] leading-none font-mono font-bold tracking-tight">
                   <AnimatedCounter value={s.value} />
                 </div>
-                <div className="text-[12px] text-[color:var(--color-fg-faint)] font-mono uppercase tracking-wider">
+                <div className="text-meta text-[color:var(--color-fg-faint)] font-mono uppercase tracking-wider">
                   {s.label}
                 </div>
               </div>
@@ -29,10 +29,10 @@ export function StatsBar() {
           {stats.secondary.map((s, i) => (
             <FadeIn key={s.label} delay={i * 0.04}>
               <div className="flex flex-col gap-1.5">
-                <div className="text-[22px] md:text-[26px] leading-none font-mono font-medium text-[color:var(--color-fg-muted)]">
+                <div className="text-[22px] md:text-[26px] leading-none font-mono font-bold text-[color:var(--color-fg-muted)]">
                   <AnimatedCounter value={s.value} />
                 </div>
-                <div className="text-[11px] text-[color:var(--color-fg-faint)] font-mono uppercase tracking-wider">
+                <div className="text-meta text-[color:var(--color-fg-faint)] font-mono uppercase tracking-wider">
                   {s.label}
                 </div>
               </div>

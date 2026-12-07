@@ -24,7 +24,7 @@ export function CaseStudyVideo({ src, poster, label }: { src: string; poster: st
           });
         }}
       />
-      <figcaption className="p-3 text-center text-[11px] font-mono text-white/80">
+      <figcaption className="p-3 text-center text-meta font-mono text-white/80">
         {label}
         {failed && (
           <p role="status" className="mt-2">

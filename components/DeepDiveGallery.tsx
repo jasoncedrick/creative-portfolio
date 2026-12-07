@@ -92,7 +92,7 @@ function GalleryLightbox({
             <button key={i} type="button" onClick={() => setIndex(i)} aria-label={`Go to image ${i + 1}`} className={`h-1.5 rounded-full transition-all ${i === index ? "w-6 bg-[color:var(--color-red)]" : "w-1.5 bg-white/30 hover:bg-white/60"}`} />
           ))}
         </div>
-        <p className="mt-2 text-center text-[11px] font-mono text-white/60">{index + 1} / {images.length}</p>
+        <p className="mt-2 text-center text-meta font-mono text-white/60">{index + 1} / {images.length}</p>
       </div>
     </dialog>
   );

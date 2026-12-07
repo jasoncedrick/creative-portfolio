@@ -11,8 +11,8 @@ function ToolList({ items }: { items: string[] }) {
             key={i}
             className="flex items-baseline gap-3 py-2.5 border-b border-[color:var(--color-border)]"
           >
-            <span className="text-[14px] font-medium whitespace-nowrap">{name}</span>
-            <span className="text-[12px] text-[color:var(--color-fg-faint)] font-mono leading-tight">
+            <span className="text-sm font-medium whitespace-nowrap">{name}</span>
+            <span className="text-meta text-[color:var(--color-fg-faint)] font-mono leading-tight">
               {desc.join(" — ")}
             </span>
           </li>
@@ -40,7 +40,7 @@ export function Stack() {
         <div className="mt-16 space-y-12">
           <FadeIn delay={0.1}>
             <div>
-              <p className="text-[11px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider mb-5">
+              <p className="text-meta font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider mb-5">
                 AI tools
               </p>
               <ToolList items={stack.ai} />
@@ -49,7 +49,7 @@ export function Stack() {
 
           <FadeIn delay={0.15}>
             <div>
-              <p className="text-[11px] font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider mb-5">
+              <p className="text-meta font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider mb-5">
                 Production &amp; scheduling
               </p>
               <ToolList items={stack.production} />
