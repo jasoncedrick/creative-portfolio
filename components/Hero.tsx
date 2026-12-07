@@ -19,6 +19,19 @@ const upworkReviews = [
     project: "Editing my meta ads",
     quote: "great editor",
   },
+  {
+    name: "Upwork client",
+    project: "Video editing, compilation/promotional style",
+    quote: "Great work on this project!",
+  },
+];
+
+const upworkRatedProjects = [
+  "Test Project: 2 short promotional reels for App",
+  "Video editing ads and organic",
+  "Video Editor 101520",
+  "Performance Creative Designer – Meta Ads & Short-Form Video",
+  "Video Editor for Meta Ads",
 ];
 
 export function Hero() {
@@ -80,9 +93,9 @@ export function Hero() {
             <span><strong>{upworkRecord.rating}</strong> from {upworkRecord.reviewCount} reviews</span>
             <a className="underline underline-offset-4" href={upworkRecord.profile}>View on Upwork ↗</a>
           </div>
-          <div className="mt-2 grid gap-3 sm:grid-cols-[2fr_1fr] sm:gap-6">
+          <div className="mt-2 grid gap-3 md:grid-cols-[1.5fr_1fr_1fr] sm:gap-5">
             {upworkReviews.map(review => (
-              <figure key={review.name} className="min-w-0 text-sm">
+              <figure key={review.project} className="min-w-0 text-sm">
                 <p className="flex items-center gap-2 text-xs font-semibold">
                   <span aria-hidden="true" className="tracking-widest text-[#ffd477]">★★★★★</span>
                   <span>5.0 out of 5</span>
@@ -92,6 +105,19 @@ export function Hero() {
               </figure>
             ))}
           </div>
+          <details className="mt-3 text-sm">
+            <summary className="inline-block cursor-pointer py-2 font-semibold underline underline-offset-4">
+              5 more five-star video projects
+            </summary>
+            <ul className="mt-2 grid gap-x-5 gap-y-2 sm:grid-cols-2">
+              {upworkRatedProjects.map(project => (
+                <li key={project} className="flex items-baseline gap-2">
+                  <span className="shrink-0 font-semibold text-[#ffd477]">5.0/5</span>
+                  <span>{project}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
         </section>
         <dl className="hook-results" aria-label="Portfolio results">
           <div><dt>Winning ads across clients</dt><dd><span className="stat-measure">{portfolioTotals.winners}</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value={portfolioTotals.winners} durationMs={950} once /></span></dd></div>
