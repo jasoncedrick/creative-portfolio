@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { testimonials } from "@/lib/content";
+import { testimonials, upworkRecord } from "@/lib/content";
 import { FadeIn } from "./FadeIn";
 
 type ProofState = { images: string[] };
@@ -80,10 +80,10 @@ export function Testimonials() {
         <section id="upwork" aria-labelledby="upwork-heading" className="mt-7 border-y border-[color:var(--color-border-strong)] py-5 scroll-mt-24">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3 id="upwork-heading" className="text-2xl">My Upwork record</h3>
-            <a href="https://www.upwork.com/freelancers/~0185bbf5b9ce9463d8" className="underline underline-offset-4 text-sm">View my Upwork profile ↗</a>
+            <a href={upworkRecord.profile} className="underline underline-offset-4 text-sm">View my Upwork profile ↗</a>
           </div>
           <dl className="grid grid-cols-2 md:grid-cols-3 gap-5 my-4">
-            {[["100%", "Job Success Score"], ["43", "Total jobs"], ["4.8/5", "Rating from 13 reviews"]].map(([value, label]) =>
+            {[[upworkRecord.jobSuccess, "Job Success Score"], ["43", "Total jobs"], [upworkRecord.rating, `Rating from ${upworkRecord.reviewCount} reviews`]].map(([value, label]) =>
               <div key={label} className="flex flex-col-reverse"><dt className="text-sm">{label}</dt><dd className="text-4xl font-bold text-[color:var(--color-blue)]">{value}</dd></div>)}
           </dl>
           <p className="text-xs text-[color:var(--color-fg-muted)]">As of 3 December 2026</p>

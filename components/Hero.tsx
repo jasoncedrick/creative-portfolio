@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { portfolioTotals } from "@/lib/content";
+import { portfolioTotals, upworkRecord } from "@/lib/content";
 import { portfolioVideos } from "@/lib/portfolio";
 
 import Link from "next/link";
@@ -73,10 +73,12 @@ export function Hero() {
             <a className="btn-primary" href="#contact">Send a project brief ↗</a>
           </div>
         </div>
-        <section aria-label="Upwork client reviews" className="mt-5 max-w-[78rem] border-l-2 border-[color:var(--color-blue)] pl-4">
+        <section aria-label="Upwork ratings and client reviews" className="mt-5 max-w-[78rem] border-l-2 border-[color:var(--color-blue)] pl-4">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
-            <h2 className="font-sans text-sm font-semibold">Five-star client reviews</h2>
-            <a className="underline underline-offset-4" href="https://www.upwork.com/freelancers/~0185bbf5b9ce9463d8">View on Upwork ↗</a>
+            <h2 className="font-sans text-sm font-semibold">{upworkRecord.badge} on Upwork</h2>
+            <span><strong>{upworkRecord.jobSuccess}</strong> Job Success</span>
+            <span><strong>{upworkRecord.rating}</strong> from {upworkRecord.reviewCount} reviews</span>
+            <a className="underline underline-offset-4" href={upworkRecord.profile}>View on Upwork ↗</a>
           </div>
           <div className="mt-2 grid gap-3 sm:grid-cols-[2fr_1fr] sm:gap-6">
             {upworkReviews.map(review => (

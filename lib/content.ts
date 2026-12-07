@@ -24,6 +24,14 @@ export const site = {
     "AI Videos, organic video editing and motion graphics for brands and creators. Explore product demos, real-person UGC, podcast edits and animated stories by Jason Cedrick.",
 };
 
+export const upworkRecord = {
+  profile: "https://www.upwork.com/freelancers/~0185bbf5b9ce9463d8",
+  badge: "Top Rated",
+  jobSuccess: "100%",
+  rating: "4.8/5",
+  reviewCount: 13,
+};
+
 export const hero = {
   headline:
     "AI Videos. Organic Videos. Motion Graphics.",
