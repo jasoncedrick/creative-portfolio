@@ -8,6 +8,19 @@ import Link from "next/link";
 import { AnimatedCounter } from "./AnimatedCounter";
 import { ServiceCards } from "./ServiceCards";
 
+const upworkReviews = [
+  {
+    name: "Tami W.",
+    project: "Viral Video Ads Editor",
+    quote: "Jason is an excellent video ads editor! Would work with him again when the opportunity presents itself.",
+  },
+  {
+    name: "Nino L.",
+    project: "Editing my meta ads",
+    quote: "great editor",
+  },
+];
+
 export function Hero() {
   const previews = useRef<HTMLDivElement>(null);
   const [charactersPaused, setCharactersPaused] = useState(false);
@@ -60,18 +73,24 @@ export function Hero() {
             <a className="btn-primary" href="#contact">Send a project brief ↗</a>
           </div>
         </div>
-        <figure className="mt-5 grid max-w-[68ch] gap-2 border-l-2 border-[color:var(--color-blue)] pl-4">
-          <p className="flex flex-wrap items-center gap-x-3 text-sm font-semibold">
-            <span aria-hidden="true" className="tracking-widest text-[#ffd477]">★★★★★</span>
-            <span>5.0 out of 5 · Upwork client review</span>
-          </p>
-          <blockquote className="text-sm leading-relaxed">
-            “Jason is an excellent video ads editor! Would work with him again when the opportunity presents itself.”
-          </blockquote>
-          <figcaption className="text-sm text-[color:var(--color-fg-muted)]">
-            Tami W. · Viral Video Ads Editor · <a className="underline underline-offset-4" href="https://www.upwork.com/freelancers/~0185bbf5b9ce9463d8">View on Upwork ↗</a>
-          </figcaption>
-        </figure>
+        <section aria-label="Upwork client reviews" className="mt-5 max-w-[78rem] border-l-2 border-[color:var(--color-blue)] pl-4">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
+            <h2 className="font-sans text-sm font-semibold">Five-star client reviews</h2>
+            <a className="underline underline-offset-4" href="https://www.upwork.com/freelancers/~0185bbf5b9ce9463d8">View on Upwork ↗</a>
+          </div>
+          <div className="mt-2 grid gap-3 sm:grid-cols-[2fr_1fr] sm:gap-6">
+            {upworkReviews.map(review => (
+              <figure key={review.name} className="min-w-0 text-sm">
+                <p className="flex items-center gap-2 text-xs font-semibold">
+                  <span aria-hidden="true" className="tracking-widest text-[#ffd477]">★★★★★</span>
+                  <span>5.0 out of 5</span>
+                </p>
+                <blockquote className="mt-1 leading-snug">“{review.quote}”</blockquote>
+                <figcaption className="mt-1 text-xs text-[color:var(--color-fg-muted)]">{review.name} · {review.project}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
         <dl className="hook-results" aria-label="Portfolio results">
           <div><dt>Winning ads across clients</dt><dd><span className="stat-measure">{portfolioTotals.winners}</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value={portfolioTotals.winners} durationMs={950} once /></span></dd></div>
           <div><dt>Ads in 12 months across clients</dt><dd><span className="stat-measure">{portfolioTotals.adsInTwelveMonths}</span><span className="stat-roll" aria-hidden="true"><AnimatedCounter value={portfolioTotals.adsInTwelveMonths} durationMs={950} once /></span></dd></div>
