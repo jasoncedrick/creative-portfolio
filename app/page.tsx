@@ -20,8 +20,8 @@ export default function HomePage() {
       <main>
         <Hero />
         <PortfolioGallery featured videoIds={[
-          "benjamin-maths-tier-list", "venus-drops", "kova-fashion", "dog-house",
-          "gutclear", "motion-12uOIk-fmhKWuEG_LolZTTdeYqTgZUxaS",
+          "arya-0f65dcdb", "kudos-rewards", "benjamin-maths-tier-list", "venus-drops",
+          "kova-fashion", "motion-12uOIk-fmhKWuEG_LolZTTdeYqTgZUxaS",
           "motion-1Dbi6vEhdg0ixiC6LCBmrgUAtNMQjvzKD", "motion-1NtKgxQNJKwWpzU0TzNGTMvLqtntJsAYA",
         ]} />
         <CaseStudies />
