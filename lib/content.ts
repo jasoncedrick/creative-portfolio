@@ -11,7 +11,7 @@ const skinVera = alessioWinners.find(winner => winner.id === "W569")!;
 
 export const site = {
   name: "Jason Cedrick",
-  role: "AI Videos, Organic Videos & Motion Graphics",
+  role: "Freelance Video Editor · Paid Ads, AI UGC & Motion Graphics",
   email: "jcp.professional.work@gmail.com",
   whatsapp: "+639955098146",
   whatsappDisplay: "+63 995 509 8146",
@@ -21,7 +21,7 @@ export const site = {
   timezone: "GMT+8",
   available: true,
   metaDescription:
-    "AI Videos, organic video editing and motion graphics for brands and creators. Explore product demos, real-person UGC, podcast edits and animated stories by Jason Cedrick.",
+    "Freelance video editor cutting Meta & TikTok ads, AI UGC, organic short-form videos, and motion graphics for eCommerce brands, founders, and agencies.",
 };
 
 export const upworkRecord = {
@@ -74,10 +74,10 @@ export const about = {
   intro: "Creative work is the thing I'd do for free. I just got good enough at it that people pay.",
   photo: "https://jasonceddy.b-cdn.net/portfolio-d498eca27da2c8b0.jpg",
   paragraphs: [
-    "I'm Jason Cedrick, 21, based in the Philippines. I produce short-form video content for two kinds of clients: eCommerce brands that need ad creative that actually converts, and founders building authority through personal branding content.",
-    "For Alessio Commerce, a multi-product eCommerce business, my work drove €325K in revenue, €190K in profit after ad spend, and 7,285 purchases across five markets. For Grit Media’s US insurance account, I produced 300+ ads in 12 months.",
-    "I run lean. Full production from concept to delivery, no waiting on you for raw footage, scripts, or research. AI tools, stock platforms, and creative direction handle the sourcing. You hand me a brief, you get a finished ad ready to launch.",
-    "Right now I'm a one-person creative team building toward an agency. The systems and bar I work at are already there.",
+    "I'm Jason Cedrick, 21, based in Davao, Philippines. Most days I'm doing one of two things: cutting paid-social ads for eCommerce brands that need winners fast, or turning raw founder footage into short-form content people actually finish watching.",
+    "With Alessio Commerce, my edits drove €325K in revenue, €190K in profit after ad spend, and 7,285 purchases across five markets. For Grit Media's US insurance account, I turned out 300+ ads in a single year.",
+    "No raw footage? No problem. Between stock libraries, AI production workflows, and creative sourcing, I can take a rough brief and send back launch-ready cuts without waiting on your team to film anything.",
+    "Right now it's just me. You talk straight to the person cutting your ads, without agency markups or three layers of account managers slowing things down.",
   ],
 };
 
@@ -168,7 +168,7 @@ export const caseStudies: CaseStudy[] = [
     "slug": "weward",
     "client": "WeWard",
     "tag": "Walking rewards · Video editing",
-    "brief": "I edited videos for WeWard, the app that rewards people for walking.",
+    "brief": "Short-form edits for the walking-rewards app.",
     "did": "Video editing",
     "imageHint": "",
     "results": [],
@@ -181,7 +181,7 @@ export const caseStudies: CaseStudy[] = [
     "slug": "bidbus",
     "client": "Bidbus",
     "tag": "Automotive marketplace · Video editing",
-    "brief": "I edited videos for Bidbus, where local dealers bid on cars listed by their owners.",
+    "brief": "Social cuts for the peer-to-peer car bidding marketplace.",
     "did": "Video editing",
     "imageHint": "",
     "results": [],
@@ -194,7 +194,7 @@ export const caseStudies: CaseStudy[] = [
     "slug": "globalcomix",
     "client": "GlobalComix",
     "tag": "Digital publishing · Video editing",
-    "brief": "I edited videos for GlobalComix, the digital reading platform for comics and manga.",
+    "brief": "Promo edits for the digital comics and manga platform.",
     "did": "Video editing",
     "imageHint": "",
     "results": [],
@@ -215,7 +215,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "rosani", client: "Rosani",
     tag: "Haircare · AI Videos · Product demos",
-    brief: "Three creator-led edits from Rosani’s hair breakage campaign, pairing on-camera hooks with product and hair-detail shots.",
+    brief: "Three creator-led edits for Rosani's hair breakage push, pairing on-camera hooks with tight product detail shots.",
     did: "Vertical video production and editing.", imageHint: "",
     videoCollection: true,
     results: [{ value: "3", label: "Creator edits" }, { value: "9:16", label: "Format" }],
@@ -286,7 +286,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Impact Business Breakfast (IBB)",
     tag: "B2B · Authority Brand · Personal Branding · Project-Based",
     brief:
-      "Build and execute a content system for a community empowering African entrepreneurs and business leaders. Multi-platform, weekly delivery.",
+      "Weekly Instagram and LinkedIn content for an African founder and leadership community.",
     did: "Built weekly social calendars. Leadership tips, quotes, polls, infographics, and reels. Layouts and visuals designed for consistent brand identity across Instagram and LinkedIn.",
     results: [
       { label: "IG followers", value: "10,100+" },
@@ -307,7 +307,7 @@ export const caseStudies: CaseStudy[] = [
     client: "FlitsBoek",
     tag: "International Tech · Reading & Audiobook App · Netherlands · Project-Based",
     brief:
-      "Promotional video content for a Dutch reading and audiobook app. Book trailers, app walkthroughs, social media clips.",
+      "Book trailers, app walkthroughs, and short promo clips for a Dutch reading and audiobook app.",
     did: "Engaging promotional videos aligned with the brand's modern, educational tone. Highlighted key product features and use cases.",
     results: [
       { label: "followers", value: "23.7K" },
@@ -327,7 +327,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Sure Health 360, Sure RN, Sure MD",
     tag: "Healthcare · Local PH Brand · Social Media Growth · 1.5 Years",
     brief:
-      "Manage and grow the social presence of a Davao-based medical and wellness clinic. Strategy, content, design, performance review.",
+      "Ran social content and design for a Davao medical clinic over 18 months, taking their Instagram from zero past 5,000 followers.",
     did: "Created reels, graphics, and carousels promoting wellness services and health education. Maintained brand consistency, professional health-focused identity.",
     results: [
       { label: "IG growth", value: "0 → 5,000+" },
@@ -348,7 +348,7 @@ export const caseStudies: CaseStudy[] = [
     client: "GeoBravoTV",
     tag: "Audience Growth · Creator Strategy · YouTube · Project-Based",
     brief:
-      "Grow a YouTube channel from near-zero to a working subscriber base. Social media management, content strategy, optimization.",
+      "Took a YouTube channel from 20 to 2,000 subscribers in one month, pulling 36,000+ views.",
     did: "Content strategy built around algorithm-aware formats. Social media management across platforms. Optimization for retention and discovery.",
     results: [
       { label: "subs growth", value: "20 → 2,000" },

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/content";
 import "./globals.css";
@@ -9,16 +10,9 @@ import "./globals.css";
 // falls back to the value below — change this one line if your domain differs.
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jasoncedrickportfolio.com";
 
-const display = localFont({
-  src: "./fonts/BarlowCondensed-Bold.ttf",
-  weight: "700",
-  variable: "--type-display",
-  display: "swap",
-});
-
-const body = localFont({
-  src: "./fonts/DMSans.woff2",
-  weight: "100 1000",
+const body = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--type-body",
   display: "swap",
 });
@@ -82,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
         name: site.name,
-        jobTitle: "Short-Form Video Ad Editor",
+        jobTitle: "Freelance Video Editor",
         email: `mailto:${site.email}`,
         url: SITE_URL,
         sameAs: [site.linkedin, site.instagram],
@@ -99,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {
         "@type": "ProfessionalService",
         "@id": `${SITE_URL}/#service`,
-        name: `${site.name} — Short-Form Video Ads`,
+        name: `${site.name} — Freelance Video Editor`,
         url: SITE_URL,
         description: site.metaDescription,
         founder: { "@id": `${SITE_URL}/#person` },
@@ -115,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`}>
+    <html lang="en" className={`${body.variable} ${GeistMono.variable}`}>
       <body>
         <script
           type="application/ld+json"

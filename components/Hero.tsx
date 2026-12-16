@@ -78,11 +78,11 @@ export function Hero() {
       <div className="portfolio-hook container-page">
         <div className="hook-heading">
           <div>
-            <h1 className="paid-social-title">Paid-social creative <span>built to test.</span></h1>
-            <p className="mt-3 max-w-[52ch] text-sm text-[color:var(--color-fg-muted)] md:mt-4 md:text-copy">
-              I help eCommerce brands and agencies test new hooks, build on winning ads, and adapt creative for new markets.
+            <h1 className="paid-social-title">Video editor <br /><span>for paid ads &amp; social.</span></h1>
+            <p className="mt-2.5 max-w-[54ch] text-sm text-[color:var(--color-fg-muted)] md:mt-3 md:text-copy">
+              I&apos;m Jason, a freelance video editor cutting Meta &amp; TikTok ads, AI UGC, organic short-form, and motion graphics for eCommerce brands and founders.
             </p>
-            <a className="btn-primary mt-4 md:mt-5" href="#contact">{briefEnabled ? "Send a project brief ↗" : "Get in touch ↗"}</a>
+            <a className="btn-primary mt-3.5 md:mt-4" href="#contact">{briefEnabled ? "Send a project brief ↗" : "Get in touch ↗"}</a>
           </div>
           <aside aria-label="Alessio Commerce campaign results" className="hero-case">
             <div>
@@ -90,12 +90,12 @@ export function Hero() {
               <p className="case-result mt-2">€325K</p>
             </div>
             <div>
-              <p className="text-sm">Attributed revenue from 101 winning ads across five markets over 16 months.</p>
+              <p className="text-sm">101 winners. Five markets. Sixteen months.</p>
               <Link href="/work/alessio-commerce" className="mt-2 inline-block text-sm font-semibold underline underline-offset-4">Read the case study ↗</Link>
             </div>
           </aside>
         </div>
-        <a href="#upwork-client-reviews" className="mt-4 inline-flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 py-2 text-xs text-[color:var(--color-fg-muted)]">
+        <a href="#upwork-client-reviews" className="mt-2.5 inline-flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 py-1.5 text-xs text-[color:var(--color-fg-muted)] md:mt-3">
           <strong className="text-[color:var(--color-fg)]">{upworkRecord.badge} on Upwork</strong>
           <span>{upworkRecord.jobSuccess} Job Success</span>
           <span className="underline underline-offset-4">{upworkRecord.rating} from {upworkRecord.reviewCount} reviews ↓</span>

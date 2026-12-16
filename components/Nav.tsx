@@ -5,8 +5,9 @@ import Link from "next/link";
 import { site } from "@/lib/content";
 
 const links = [
-  { href: "/#services", label: "Services" },
+  { href: "/#videos", label: "Selected work" },
   { href: "/#work", label: "Case studies" },
+  { href: "/#services", label: "Services" },
 ];
 
 export function Nav() {
@@ -50,9 +51,9 @@ export function Nav() {
               {l.label}
             </Link>
           ))}
-          <a href={`mailto:${site.email}`} className="text-sm font-semibold text-[color:var(--color-red)] underline underline-offset-4">
+          <Link href="/#contact" className="text-sm font-semibold text-[color:var(--color-red)] underline underline-offset-4">
             Get in touch ↗
-          </a>
+          </Link>
         </nav>
 
         <button
@@ -97,13 +98,13 @@ export function Nav() {
               {l.label}
             </Link>
           ))}
-          <a
-            href={`mailto:${site.email}`}
+          <Link
+            href="/#contact"
             className="btn-primary mt-3 self-start"
             onClick={() => setMobileOpen(false)}
           >
             Get in touch ↗
-          </a>
+          </Link>
         </div>
       </div>
     </header>

@@ -109,24 +109,26 @@ function ProofLightbox({
 }
 
 const featuredStories: Record<string, { skill: string; value?: string; context?: string; editId?: string }> = {
-  "alessio-commerce": { skill: "Hook testing and localization across five markets", value: "101", context: "Winning ads over 16 months. The EnduroFlex ad in Germany alone drove 814 purchases in 60 days." },
-  "grit-media": { skill: "AI-assisted production and weekly hook variations", value: "70", context: "Verified winners in the campaign sample, accounting for 2,715 conversions across the sampled ads." },
-  "temporary-inked": { skill: "Product reveals and short-form social editing", value: "$20–30", context: "Cost per acquisition on multiple tattoo ads. The case study includes the store’s 30-day dashboard." },
+  "alessio-commerce": { skill: "Hook testing and localization across five markets", value: "101", context: "101 winners in 16 months. One EnduroFlex cut in Germany pulled 814 purchases in 60 days." },
+  "grit-media": { skill: "AI-assisted production and weekly hook batches", value: "70", context: "70 verified winners and 2,715 conversions across the sampled US insurance campaigns." },
+  "temporary-inked": { skill: "Product reveals and short-form social ads", value: "$20-30", context: "Consistent CPA across multiple tattoo ads. The full breakdown shows their 30-day Shopify dashboard." },
   arya: { skill: "Relationship stories and alternate creator hooks", editId: "arya-34fd1fb8" },
-  kudos: { skill: "Creator skits and shopping rewards walkthroughs", editId: "kudos-street" },
+  kudos: { skill: "Creator skits and shopping rewards demos", editId: "kudos-street" },
   sawinery: { skill: "AI-animated holiday gift stories", editId: "sawinery-b2d4ee14" },
 };
 
 export function CaseStudies() {
   const featured = Object.keys(featuredStories).map(slug => caseStudies.find(c => c.slug === slug)!);
-  const others = caseStudies.filter(c => !featuredStories[c.slug]);
+  const otherCases = caseStudies.filter(c => !featuredStories[c.slug]);
+  const creditOnly = otherCases.filter(c => c.results.length === 0 && !c.videoCollection && !(c.proof && c.proof.length > 0));
+  const proofCases = otherCases.filter(c => !creditOnly.includes(c));
   const [active, setActive] = useState<ProofState | null>(null);
 
 
   const renderCase = (c: (typeof caseStudies)[number], i: number) => {
             const proof = (c.proof ?? []).filter(Boolean);
             return (
-              <FadeIn key={c.slug} delay={i * 0.05}>
+              <FadeIn key={c.slug} delay={i * 0.05} className="h-full">
                 <article id={c.slug} className="card h-full scroll-mt-24 flex flex-col p-6">
                   <p className="text-meta font-mono text-[color:var(--color-fg-faint)] uppercase tracking-wider">{c.tag}</p>
                   <h3 className="mt-3 text-2xl font-semibold tracking-tight">{c.client}</h3>
@@ -193,10 +195,10 @@ export function CaseStudies() {
 
         <section id="winning-edits" className="mt-10 mb-10 scroll-mt-24">
           <p className="eyebrow">Alessio Commerce</p>
-          <h3 className="mt-2 text-4xl">Five of Alessio’s 101 winning ads</h3>
-          <p className="mt-2 mb-5 text-sm text-[color:var(--color-fg-muted)]">Results per creative from the campaign tracker. Each row covers its own run.</p>
-          <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-            {alessioWinners.map(w => <article key={w.id} className="border-t border-[color:var(--color-border-strong)] py-4">
+          <h3 className="mt-2 text-4xl">Five of Alessio&apos;s 101 winners</h3>
+          <p className="mt-2 mb-5 text-sm text-[color:var(--color-fg-muted)]">Direct tracker numbers. Every card is a separate ad run.</p>
+          <div className="grid gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-5">
+            {alessioWinners.map((w) => <article key={w.id} className="border-t border-[color:var(--color-border-strong)] py-4">
               <h4 className="text-2xl">{w.product}</h4>
               <p className="text-sm text-[color:var(--color-fg-muted)]">{w.market} · {w.days} days · {w.id}</p>
               <p className="mt-2"><strong className="text-3xl text-[color:var(--color-blue)]">{w.purchases}</strong> purchases</p>
@@ -205,10 +207,30 @@ export function CaseStudies() {
           </div>
           <Link className="inline-block mt-3 underline underline-offset-4" href="/work/alessio-commerce">See spend and revenue for each edit ↗</Link>
         </section>
-        {/* Others — metric-forward cards + View proof lightbox */}
-        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {others.map(renderCase)}
+
+        {/* Proof-backed growth & brand cards — balanced 3+2 grid */}
+        <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-6 gap-5">
+          {proofCases.map((c, i) => (
+            <div key={c.slug} className={`h-full ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}>
+              {renderCase(c, i)}
+            </div>
+          ))}
         </div>
+
+        {/* Credit-only clients strip — clean attribution with zero orphan cards or outbound leak */}
+        {creditOnly.length > 0 && (
+          <div className="mt-8 border-t border-[color:var(--color-border)] pt-6 flex flex-col md:flex-row md:items-baseline gap-4 md:gap-8">
+            <p className="eyebrow shrink-0">Also edited for</p>
+            <ul className="grid sm:grid-cols-3 gap-x-8 gap-y-3 flex-1">
+              {creditOnly.map((c) => (
+                <li key={c.slug} id={c.slug} className="min-w-0">
+                  <p className="font-semibold text-sm text-[color:var(--color-fg)]">{c.client}</p>
+                  <p className="text-xs text-[color:var(--color-fg-muted)] mt-0.5">{c.brief}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       {active && <ProofLightbox images={active.images} startIndex={active.index} onClose={() => setActive(null)} />}

@@ -19,11 +19,12 @@ export default function HomePage() {
       <Nav />
       <main>
         <Hero />
-        <CaseStudies />
         <PortfolioGallery featured videoIds={[
-          "benjamin-maths-tier-list", "arya-34fd1fb8", "sawinery-b2d4ee14", "kudos-street",
-          "kova-fashion", "arya-0f65dcdb", "motion-1Dbi6vEhdg0ixiC6LCBmrgUAtNMQjvzKD", "motion-1NtKgxQNJKwWpzU0TzNGTMvLqtntJsAYA",
+          "benjamin-maths-tier-list", "venus-drops", "kova-fashion", "dog-house",
+          "gutclear", "motion-12uOIk-fmhKWuEG_LolZTTdeYqTgZUxaS",
+          "motion-1Dbi6vEhdg0ixiC6LCBmrgUAtNMQjvzKD", "motion-1NtKgxQNJKwWpzU0TzNGTMvLqtntJsAYA",
         ]} />
+        <CaseStudies />
         <StatsBar />
 
         <Testimonials />

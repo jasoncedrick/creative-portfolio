@@ -7,9 +7,9 @@ const characterMedia = {
 };
 
 const cards = [
-  { title: "AI UGC", slug: "ai-videos", media: characterMedia.ai, detail: "I build creator-led demos and animated product stories." },
-  { title: "Organic Videos", slug: "organic-videos", media: characterMedia.organic, detail: "I cut conversations, tier lists, and creator footage for social." },
-  { title: "Motion Graphics", slug: "motion-graphics", media: characterMedia.motion, detail: "I animate type and interfaces for product launches." },
+  { title: "AI UGC", slug: "ai-videos", media: characterMedia.ai, detail: "Creator-style demos and animated product stories that don't scream AI." },
+  { title: "Organic Videos", slug: "organic-videos", media: characterMedia.organic, detail: "Talking-head cuts, tier lists, and raw creator footage built to hold attention." },
+  { title: "Motion Graphics", slug: "motion-graphics", media: characterMedia.motion, detail: "Kinetic type and clean UI launches." },
 ];
 
 export function ServiceCards() {

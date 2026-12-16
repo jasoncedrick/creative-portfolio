@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 
 type AnimatedCounterProps = {
-  value: string; // "€105K", "5,194", "32.8%", "2.13x"
+  value: string;
   durationMs?: number;
   once?: boolean;
 };
 
 function parse(value: string) {
   const match = value.match(/^([^\d.-]*)([\d,.]+)(.*)$/);
-  if (!match) return { prefix: "", number: 0, suffix: value, decimals: 0 };
+  if (!match) return { prefix: "", number: NaN, suffix: value, decimals: 0 };
   const prefix = match[1] ?? "";
   const raw = match[2].replace(/,/g, "");
   const number = parseFloat(raw);
@@ -28,19 +28,17 @@ function format(n: number, decimals: number, includeCommas: boolean) {
   return decPart ? `${withCommas}.${decPart}` : withCommas;
 }
 
-export function AnimatedCounter({ value, durationMs = 1200, once = false }: AnimatedCounterProps) {
+export function AnimatedCounter({ value, durationMs = 750, once = true }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once, margin: once ? "0px" : "-50px" });
+  const inView = useInView(ref, { once, amount: 0.1 });
   const reduced = useReducedMotion();
 
   const { prefix, number, suffix, decimals } = parse(value);
   const includeCommas = value.includes(",");
 
-  const currentRef = useRef(0);
+  const hasAnimated = useRef(false);
   const rafRef = useRef(0);
-  const [display, setDisplay] = useState(() =>
-    Number.isFinite(number) ? `${prefix}${format(0, decimals, includeCommas)}${suffix}` : value
-  );
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     if (!Number.isFinite(number)) {
@@ -48,26 +46,22 @@ export function AnimatedCounter({ value, durationMs = 1200, once = false }: Anim
       return;
     }
     if (reduced) {
-      const target = number;
-      currentRef.current = target;
-      setDisplay(`${prefix}${format(target, decimals, includeCommas)}${suffix}`);
+      setDisplay(`${prefix}${format(number, decimals, includeCommas)}${suffix}`);
       return;
     }
+    if (!inView || hasAnimated.current) return;
 
-    const from = currentRef.current;
-    const to = inView ? number : 0;
-    if (from === to) return;
-
+    hasAnimated.current = true;
     const start = performance.now();
     cancelAnimationFrame(rafRef.current);
 
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / durationMs);
-      const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
-      const cur = from + (to - from) * eased;
-      currentRef.current = cur;
+      const eased = 1 - Math.pow(1 - t, 3);
+      const cur = number * eased;
       setDisplay(`${prefix}${format(cur, decimals, includeCommas)}${suffix}`);
       if (t < 1) rafRef.current = requestAnimationFrame(tick);
+      else setDisplay(value);
     };
     rafRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafRef.current);

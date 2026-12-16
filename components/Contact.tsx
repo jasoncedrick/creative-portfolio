@@ -35,12 +35,12 @@ export function Contact() {
             </FadeIn>
             <FadeIn delay={0.05}>
               <h2 className="mt-5 text-[34px] md:text-[46px] lg:text-[52px] leading-[1.04] tracking-tight font-semibold">
-                Tell me what you’re making.
+                Tell me what you&apos;re making.
               </h2>
             </FadeIn>
             <FadeIn delay={0.1}>
               <p className="mt-6 text-copy md:text-copy text-[color:var(--color-fg-muted)] max-w-[46ch]">
-                Share the product, audience, and deadline. I’ll reply with a plan and a quote within one business day.
+                Send over what you&apos;re selling and your deadline. You&apos;ll get a clear plan and a quote back within a day.
               </p>
             </FadeIn>
 

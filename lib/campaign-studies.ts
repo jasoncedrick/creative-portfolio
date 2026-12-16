@@ -2,7 +2,7 @@ export const campaignStudies = [
   {
     slug: "arya", brand: "Arya", category: "Organic Videos", service: "organic-videos",
     metric: "10K",
-    outcome: "I helped grow Arya’s social following and scale sales through Meta ads, contributing to 10K in campaign revenue.",
+    outcome: "Cut creator footage and Meta hooks that grew Arya's social presence and contributed to 10K in campaign revenue.",
     headline: "One membership, five ways to start the conversation.",
     brief: "Introduce a couples’ membership through creator footage. The challenge was making a private experience feel specific enough for a viewer to picture it.",
     approach: [
@@ -16,7 +16,7 @@ export const campaignStudies = [
   {
     slug: "kudos", brand: "Kudos", category: "Organic Videos", service: "organic-videos",
     metric: "1 year",
-    outcome: "I’ve worked with Kudos for a year on creator ads and app demos. Forbes named Kudos Technologies to its 2025 Fintech 50.",
+    outcome: "One full year of creator skits and app demos for Kudos, which Forbes named to its 2025 Fintech 50.",
     headline: "From a credit-card conversation to an app demo.",
     brief: "Show how a shopping rewards app fits into a purchase. I edited five creator ads around a practical question for US shoppers: which card should I use?",
     approach: [
@@ -30,7 +30,7 @@ export const campaignStudies = [
   {
     slug: "sawinery", brand: "Sawinery", category: "AI Videos", service: "ai-videos",
     metric: "≈70",
-    outcome: "I helped Sawinery get around 70 ads out in one month. The three holiday gift concepts shown here are examples of that work.",
+    outcome: "Around 70 ads out the door in a single month for their holiday gift push. Three of those animated concepts are right here.",
     headline: "Three animated stories about giving a woodworking gift.",
     brief: "Build a holiday gift campaign for a woodworking brand. The buyer might never use the tool themselves, so each story needed to give them a reason to choose it for someone else.",
     approach: [

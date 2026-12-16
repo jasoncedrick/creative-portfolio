@@ -29,8 +29,8 @@
 
   /* Fonts (loaded via next/font in layout) */
   --font-sans: var(--type-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--type-display), "Arial Narrow", sans-serif;
-  --font-mono: var(--type-body), Arial, sans-serif;
+  --font-display: var(--type-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -72,14 +72,19 @@ body {
   font-feature-settings: "tnum", "zero";
 }
 
-h1, h2, h3, h4 {
+h1, h2 {
   font-family: var(--font-display);
-  letter-spacing: -.012em;
+  letter-spacing: -.032em;
+  font-weight: 800;
+}
+h1 { letter-spacing: -.038em; }
+h3, h4 {
+  font-family: var(--font-sans);
+  letter-spacing: -.02em;
   font-weight: 700;
 }
-h1 { letter-spacing: -.018em; }
-.service-title { font-size:clamp(3.5rem,8.6vw,8.5rem); line-height:.98; text-wrap:balance; }
-.service-intro { font-size:clamp(2.1rem,4.1vw,4.3rem); line-height:1.04; text-wrap:balance; }
+.service-title { font-size:clamp(2.75rem,6vw,5.5rem); line-height:1; text-wrap:balance; }
+.service-intro { font-size:clamp(1.75rem,3.2vw,3rem); line-height:1.08; text-wrap:balance; }
 
 /* Shared edges keep the service grid, winners, and project details aligned. */
 :root { --page-width:min(92%,110rem); --section-space:clamp(2.75rem,5vw,4.75rem); }
@@ -129,11 +134,11 @@ header .container-page, footer .container-page { width:var(--page-width); }
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  letter-spacing: 0.075em;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-fg-faint);
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .divider-glow {
@@ -313,7 +318,7 @@ header .container-page, footer .container-page { width:var(--page-width); }
 
 @media(min-width:641px) { .service-icon-stage { aspect-ratio:1; margin-bottom:.7rem; } }
 
-.case-result { font:700 clamp(2.6rem,4vw,4.75rem)/.94 var(--font-display); color:var(--color-red); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.case-result { font:800 clamp(2.1rem,3.1vw,3.5rem)/.98 var(--font-display); letter-spacing:-.035em; color:var(--color-red); font-variant-numeric:tabular-nums; white-space:nowrap; }
 
 .lead-intro { padding-block:clamp(5.75rem,8vw,8rem) clamp(1.25rem,3vw,2.75rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; }
 .lead-intro h1 { font:700 clamp(3.35rem,6.7vw,7rem)/.94 var(--font-display); text-transform:uppercase; letter-spacing:-.018em; }
@@ -345,20 +350,20 @@ header .container-page, footer .container-page { width:var(--page-width); }
   .lead-intro {flex-direction:column;align-items:center;text-align:center;gap:.85rem;padding-bottom:1.5rem;}
   .lead-intro p {margin-inline:auto;max-width:70ch;}
   .lead-actions {flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.25rem;}
-  .service-icon-stage {height:clamp(155px,30svh,340px);aspect-ratio:auto;}
-  .service-description {align-items:center;text-align:center;}
-  .service-description h3 {justify-content:center;align-items:center;}
-  .service-description p {text-wrap:balance;margin-bottom:.35rem;}
-  .opening-stage .opening-collection {padding-bottom:.5rem;}
-  .opening-stage .opening-foot {position:static;justify-content:center;flex-wrap:wrap;padding:.4rem 0 .75rem;gap:clamp(1rem,2vw,2rem);}
+  .service-icon-stage {height:clamp(135px,21svh,215px);aspect-ratio:auto;margin-bottom:.45rem;}
+  .service-description {align-items:center;text-align:center;padding-bottom:.4rem;}
+  .service-description h3 {justify-content:center;align-items:center;font-size:clamp(19px,1.55vw,24px);letter-spacing:-.02em;}
+  .service-description p {text-wrap:balance;margin:.35em 0 .25rem;font-size:.9rem;line-height:1.45;}
+  .opening-stage .opening-collection {padding-top:.65rem;padding-bottom:.4rem;}
+  .opening-stage .opening-foot {position:static;justify-content:center;flex-wrap:wrap;padding:.35rem 0 .65rem;gap:clamp(1rem,2vw,2rem);}
 }
 @media (min-width:641px) and (max-width:1023px) {
   .winner-layout {grid-template-columns:minmax(0,12rem) 1fr;}
 }
 
-.portfolio-hook {padding-block:clamp(5.7rem,7vw,7.8rem) 0;}
+.portfolio-hook {padding-block:clamp(4.75rem,5.4vw,6.25rem) 0;}
 .hook-heading {display:grid;grid-template-columns:minmax(0,2fr) minmax(16rem,1fr);gap:clamp(2rem,5vw,6rem);align-items:center}
-.hook-heading h1 {font:700 clamp(4rem,7.5vw,9rem)/.94 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+.hook-heading h1 {font:800 clamp(2.65rem,4.6vw,4.75rem)/1 var(--font-display);letter-spacing:-.038em;text-wrap:balance}
 .hook-heading h1 span {color:var(--color-red)}
 .hook-pitch {justify-self:end;max-width:39ch}
 .hook-pitch p {color:var(--color-fg-muted);line-height:1.45;margin-bottom:.9rem}
@@ -430,7 +435,8 @@ header .container-page, footer .container-page { width:var(--page-width); }
 }
 @media (max-width: 700px) {
   .hook-heading .paid-social-title {
-    font-size: clamp(2.5rem, 9.4vw, 4rem);
+    font-size: clamp(2.15rem, 8.2vw, 3.1rem);
+    line-height: 1.02;
     text-wrap: balance;
   }
   .hero-case {
